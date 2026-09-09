@@ -1,0 +1,11 @@
+# Ambiente dos notebooks de MCD
+ipykernel
+matplotlib
+mediapy
+mujoco
+networkx
+numpy
+pandas
+pillow
+scipy
+sympy
