@@ -1,0 +1,82 @@
+{
+  "source": "03_quique_alvo_trajeto.ipynb",
+  "source_sha256": "696619033c5a419055152602e3e65c2f05d4e0f0b37c1c251567042253d3db92",
+  "runner_sha256": "8350088c53551a9e62c239e06bed964819b00c6444f408f5ea63f275e8d20580",
+  "executed_cells": [
+    3,
+    5,
+    9,
+    11,
+    13,
+    24,
+    26
+  ],
+  "bounds": [
+    [
+      -25.0,
+      5.0
+    ],
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      -9.0,
+      -2.0
+    ],
+    [
+      -2.0,
+      3.0
+    ],
+    [
+      1.0,
+      6.0
+    ],
+    [
+      -12.0,
+      12.0
+    ],
+    [
+      -0.07,
+      0.07
+    ],
+    [
+      -0.07,
+      0.07
+    ]
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/chefe/workspace/UFES/periodo-8/MCD/.venv/bin/python",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "config": {
+    "saida": "trab/ping-pong/resultados/piloto_2026-10-25_estreito",
+    "sementes": [
+      0,
+      1,
+      2
+    ],
+    "maxiter": 9,
+    "popsize": 5,
+    "t2": 0.05,
+    "t3": 0.06
+  },
+  "dt_search": 0.003,
+  "dt_fine": 0.0002,
+  "target": [
+    2.4,
+    0.65
+  ],
+  "portal_net": [
+    1.37,
+    0.38130894588513,
+    0.27249999999999996
+  ],
+  "contact": [
+    -0.24175442530737992,
+    -0.03914153519268235,
+    0.38958328413135956
+  ],
+  "note": "Piloto sint\u00e9tico, mesmo mapa v2; n\u00e3o valida f\u00edsica ou rob\u00f4. Cada chamada do objetivo simula duas vezes para obter diagn\u00f3sticos; elapsed_s inclui esse custo, evaluations conta chamadas do objetivo."
+}

@@ -1,0 +1,52 @@
+{
+  "constant_spin_max_error": 0.0,
+  "variable_spin": [
+    {
+      "h_s": 0.1,
+      "angular_error_rad": 2.191410164531132e-06,
+      "norm_error": 0.0
+    },
+    {
+      "h_s": 0.05,
+      "angular_error_rad": 1.3665327141183518e-07,
+      "norm_error": 0.0
+    },
+    {
+      "h_s": 0.025,
+      "angular_error_rad": 8.529907645121347e-09,
+      "norm_error": 0.0
+    },
+    {
+      "h_s": 0.0125,
+      "angular_error_rad": 5.32766746555411e-10,
+      "norm_error": 0.0
+    }
+  ],
+  "stationary_contact": {
+    "input_velocity": [
+      1.0,
+      0.0,
+      -1.0
+    ],
+    "v1_velocity": [
+      0.4,
+      0.0,
+      0.85
+    ],
+    "v2_velocity": [
+      1.0,
+      0.0,
+      0.85
+    ],
+    "v1_spin": [
+      0.0,
+      30.0,
+      0.0
+    ],
+    "v2_spin": [
+      0.0,
+      30.0,
+      0.0
+    ]
+  }
+}

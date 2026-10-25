@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "piloto_2026-10-25_estreito",
+    "max_diagnostic_change_m": 1.868912904642167e-05
+  },
+  {
+    "directory": "piloto_2026-10-25",
+    "max_diagnostic_change_m": 2.9926483603712195e-05
+  },
+  {
+    "directory": "piloto_2026-10-25_amplo",
+    "max_diagnostic_change_m": 2.9926483603712195e-05
+  }
+]
