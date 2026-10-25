@@ -1,0 +1,4 @@
+# Dependências adicionais para as seções de gradiente do HMM (CPU).
+-r requirements.txt
+jax
+optax

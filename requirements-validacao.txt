@@ -1,0 +1,4 @@
+# Execução automatizada em um kernel limpo.
+-r requirements.txt
+nbformat
+nbclient
