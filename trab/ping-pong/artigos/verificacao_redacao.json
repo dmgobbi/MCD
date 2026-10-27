@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-10-27",
+  "optimization_campaign_rerun": false,
+  "base_commit": "afb9a4c",
+  "recorded_runs": 18,
+  "fine_successes": 18,
+  "observed_orders": [
+    4.003267634913211,
+    4.0018460661524795,
+    4.000954178970946
+  ],
+  "new_tangential_identity_checks": 9,
+  "max_absolute_identity_residual_m_s": 2.220446049250313e-16,
+  "note": "Conferência de dados e da derivação da opção 3. Os nove contatos são verificações pontuais da identidade, não novas buscas ou validação física.",
+  "source_sha256": {
+    "experimentos.py": "8350088c53551a9e62c239e06bed964819b00c6444f408f5ea63f275e8d20580",
+    "experimentos_impacto.py": "36a7d1d80b3e75798932e7eb38a9fb289df4bbcc1af31ac6b2eb7c01952f6b74",
+    "resumir_experimentos.py": "4e358b164de4b248f1fb17ce80bca09d83257c5692da556159a5f1be05343977",
+    "01_quique_topspin.ipynb": "af0e92c3fb7b55d9e54fc408b60cdf607a05b402281a61ff95bbc2ffed33c88e",
+    "03_quique_alvo_trajeto.ipynb": "696619033c5a419055152602e3e65c2f05d4e0f0b37c1c251567042253d3db92",
+    "resultados/impactos_2026-10-25/impactos.json": "4f4f319bae6b4a28431f17c971aa6e1fa3e8dbbcc7f0263c8d7618e97011a29e",
+    "resultados/piloto_2026-10-25/manifesto.json": "bd5a97d76d11d38216c9fd3ad38ed2c2e87954be5e71b4dce9f03bd38d8e5c2f",
+    "resultados/piloto_2026-10-25/verificacoes.json": "85bcd73ceeacaeebdcadf8dbbbf9f2bde3a44daabdfde21e9f3a6270d574e660",
+    "resultados/piloto_2026-10-25_amplo/manifesto.json": "1fab1c40d03d90c733adf1e93bc0fab447756c00a21fd781745d1faf7477463b",
+    "resultados/piloto_2026-10-25_amplo/verificacoes.json": "85bcd73ceeacaeebdcadf8dbbbf9f2bde3a44daabdfde21e9f3a6270d574e660",
+    "resultados/piloto_2026-10-25_estreito/manifesto.json": "da4a26cbfd78df455cf26c1b8f9d2353d146c821e7cf1cd3996099a26a0da247",
+    "resultados/piloto_2026-10-25_estreito/verificacoes.json": "85bcd73ceeacaeebdcadf8dbbbf9f2bde3a44daabdfde21e9f3a6270d574e660",
+    "resultados/resumo_2026-10-25/sensibilidade.json": "511a8a87d20dcd1464c66582268285bab84e4741d01b56a0be5e988ff467ee2d",
+    "resultados/piloto_2026-10-25/execucoes.jsonl": "2083768c94920da9f9c7d24450b4aa819662d38e0a2fd536d3a19ed295ace0eb",
+    "resultados/piloto_2026-10-25_amplo/execucoes.jsonl": "fb50c19632ed8d9f0a5cb8dafd6be3dc9903195e5c2b1998c5a9c082632adacb",
+    "resultados/piloto_2026-10-25_estreito/execucoes.jsonl": "0de6a84f4ab8ceaa6683c5c413798a5e841a3b74ef93c2d09409bae1c50b4008",
+    "resultados/piloto_2026-10-25/convergencia.csv": "5e468978a8b2a61098636ec79ca5bed7c27859c06072a8f120ebcbbba8fafac6",
+    "resultados/piloto_2026-10-25_amplo/convergencia.csv": "bbefd4c291d1d3513786fadab4b2d2f003ef4be0b0e0e4260c6e2d4aded1c7da",
+    "resultados/piloto_2026-10-25_estreito/convergencia.csv": "0f5c8d2307838b978a4d4d627ec8a47946b0ef2d403519d94ad35fe14408078c",
+    "resultados/resumo_2026-10-25/resumo.csv": "111dffc5a95914e0b450759fbb8987bf8e2b4efc73e7ebbb37d6d80ff7f9ddd7"
+  },
+  "documents": [
+    {
+      "path": "opcao_01_precisao_esforco/artigo.pdf",
+      "pages": 5,
+      "sha256": "65077b1e3d9180d0b37fac53c000b45afffdb945f99ec0fe97ab7cee4424f444"
+    },
+    {
+      "path": "opcao_02_metodos_numericos/artigo.pdf",
+      "pages": 5,
+      "sha256": "c3accbd334a3d10f0bd06f4c516b69a0c5dc85250778d0cabc2d7832607c76f7"
+    },
+    {
+      "path": "opcao_03_verificacao_consistencia/artigo.pdf",
+      "pages": 5,
+      "sha256": "b28cfc6e5d7dc25ca5bb91dbd81e5a3ef44b4af94837ec0ea9b887a79f704874"
+    }
+  ],
+  "latex_two_pass_build": "passed",
+  "local_markdown_links": "passed",
+  "visual_inspection": "Primeira página de cada PDF e página 3 da opção 1 inspecionadas."
+}

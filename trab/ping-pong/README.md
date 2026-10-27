@@ -4,6 +4,14 @@ Objetivo: preparar um artigo **da disciplina**, com simulação reproduzível,
 análise numérica e limites explícitos. Protocolo inicial em 25/10/2026;
 formato, tamanho, prazo e regras de assistência da disciplina ainda não informados.
 
+## Artigos alternativos
+
+Foram redigidas em 27/10/2026 três versões completas preliminares, com LaTeX,
+PDF e decisões/caminho próprios: [consultar os três artigos](artigos/README.md).
+Os enfoques são precisão e esforço de busca, aplicação de métodos numéricos
+e verificação/consistência do simulador. As versões usam o piloto existente e
+mantêm explícita a revisão pendente do contato.
+
 ## Pergunta de pesquisa proposta
 
 **Como as tolerâncias de passagem pela rede e de pouso afetam a viabilidade

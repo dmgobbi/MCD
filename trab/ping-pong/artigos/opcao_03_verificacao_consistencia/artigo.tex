@@ -1,0 +1,280 @@
+\input{../preambulo.tex}
+\title{Verificação numérica e análise de consistência de um simulador de tênis de mesa com spin}
+\begin{document}
+\maketitle
+\situacao
+
+\begin{abstract}
+Resultados visualmente plausíveis em simulações físicas precisam ser acompanhados
+de verificações numéricas e análise das hipóteses do modelo. Este trabalho examina
+um simulador de tênis de mesa que combina dinâmica de voo, atitude representada
+por quaternions, mapas de impacto e otimização de golpes. A metodologia utiliza
+uma referência independente para a atitude, variações controladas das condições
+de impacto e reavaliação de trajetórias com diferentes passos de integração.
+O integrador de atitude apresentou convergência compatível com ordem quatro no
+problema avaliado. As soluções de 18 buscas preservaram sua classificação de
+viabilidade ao refinar o voo de saída. Entretanto, um teste com superfície parada
+revelou geração de spin sem a correspondente alteração de momento linear
+tangencial no mapa estendido. Uma análise das matrizes demonstra como a mudança
+de variável de velocidade modifica os acoplamentos do contato. O estudo mostra
+que estabilidade numérica dos diagnósticos não assegura consistência física e
+estabelece condições necessárias para revisar o simulador, sem apresentar essa
+revisão como já implementada ou validada.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} verificação numérica; impacto; consistência
+física; quaternions; simulação.
+
+\section{Introdução}
+Um simulador pode executar sem exceções, produzir animações suaves e atingir
+um alvo numericamente sem que seu modelo represente adequadamente a física.
+Isso ocorre porque diferentes verificações respondem a perguntas diferentes:
+o integrador aproxima a equação implementada? A detecção de eventos é estável?
+O mapa de contato atende às relações de impulso que declara representar?
+
+Este trabalho aplica essas perguntas aos materiais locais de tênis de mesa de
+MCD~\cite{local}. A aplicação é motivada pelo problema de geração de golpes,
+estudado em formulações robóticas mais abrangentes por Koç, Maeda e
+Peters~\cite{koc}. O objeto deste estudo é o código local, sem pretensão de
+invalidar os modelos físicos ou os resultados de outros trabalhos.
+
+A contribuição consiste em combinar testes de referência e uma análise
+algébrica do contato. Os resultados positivos do integrador e do refinamento
+de voo são mantidos em seu domínio de validade, enquanto um contraexemplo de
+impacto delimita o uso físico das trajetórias otimizadas. A correção do modelo
+é apresentada como caminho de desenvolvimento, não como resultado já obtido.
+
+\section{Objeto de estudo e critérios}
+\subsection{Componentes do simulador}
+Os notebooks incluem voo com gravidade, arrasto e um termo de Magnus
+proporcional a $\vet\omega\times\vet v$; integração RK4 da translação;
+atitude por quaternions e RKMK; mapas lineares de contato; e busca de parâmetros
+da raquete por evolução diferencial~\cite{de}. A referência conceitual de RKMK
+para quaternions é o trabalho de Sveier, Sjøberg e Egeland~\cite{sveier}.
+
+Durante o voo, $\dot{\vet\omega}=0$ e a atitude não aparece na força.
+O pouso é um evento descendente no plano $z=R$, posteriormente classificado
+quanto à posição dentro da mesa. A passagem pela rede é interpolada na
+trajetória de saída. O problema de busca usa contato fixo e não incorpora
+cinemática ou torque de um braço robótico.
+
+\subsection{Níveis de evidência}
+Consideram-se três níveis. A \emph{verificação numérica} compara a solução
+computada com uma referência e examina o refinamento do passo. A
+\emph{consistência física} testa se um modelo atende a consequências de suas
+hipóteses, como as relações entre impulsos e velocidades. A
+\emph{validação empírica} exige comparação com observações físicas. O estudo
+apresenta evidências dos dois primeiros níveis; não dispõe de validação
+empírica com bola, mesa e raquete instrumentadas.
+
+Não se exige conservação de energia cinética da bola em qualquer golpe:
+uma raquete móvel pode realizar trabalho. No contraexemplo escolhido,
+usam-se superfície parada e contato pontual para testar relações de impulso,
+sem depender de uma hipótese de colisão perfeitamente elástica.
+
+\section{Metodologia}
+\subsection{Referência independente para atitude}
+Adota-se $q=(q_0,\vet q)$, escalar primeiro, e
+\begin{equation}
+\dot q=\frac12(0,\vet\omega)\otimes q,
+\end{equation}
+com $\vet\omega$ no referencial do mundo. O teste constante compara um passo
+RKMK ao exponencial analítico, usando velocidade angular $(1{,}3,-2{,}7,4{,}1)$
+rad/s e passo $0{,}017$ s. O quaternion inicial é a normalização de
+$(0{,}7,0{,}1,-0{,}3,0{,}6)$.
+
+No teste variável, usa-se $\vet\omega(t)=(\sin t,1+t,\cos 2t)$ rad/s,
+entre 0 e 1 s. Uma referência DOP853~\cite{ivp}, com tolerâncias $10^{-12}$
+e $10^{-14}$, é comparada a quatro passos RKMK. Mede-se o erro angular
+\begin{equation}
+e(h)=2\operatorname{atan2}
+\left(\norm{\operatorname{vec}(q_h\otimes q_{\rm ref}^*)},
+|\operatorname{scal}(q_h\otimes q_{\rm ref}^*)|\right).
+\end{equation}
+A normalização explícita do código é considerada ao interpretar a norma;
+norma unitária após normalização não é um teste independente de precisão.
+
+\subsection{Refinamento de trajetórias selecionadas}
+Utilizam-se as soluções de 18 buscas existentes: três pares de tolerâncias
+rede/alvo, 5/6, 10/12 e 15/18 cm; sementes 0, 1 e 2; e duas políticas de parada.
+O orçamento é de até 400 avaliações e o passo de busca é $0{,}003$ s.
+Os vetores finais são congelados e seus voos de saída são reavaliados em cinco
+passos, até $0{,}0002$ s. A chegada até a raquete permanece fixa.
+
+Os diagnósticos são distância ao portal da rede $d_2$, erro de pouso $d_3$
+e folga $f=z_{\rm rede}-R-H$. A classificação exige $d_2\leq T_2$,
+$d_3\leq T_3$, $f\geq0{,}04$ m, cruzamento dentro da largura da rede e
+pouso dentro da metade adversária. Avaliar essas condições não equivale a
+simular uma colisão completa com rede, postes e bordas.
+
+\subsection{Contraexemplo de contato}
+Escolhem-se referencial da face igual ao mundo, superfície parada, raio
+$R=0{,}020$ m, velocidade de entrada $(1,0,-1)$ m/s e spin nulo. Os
+coeficientes são $e_R=0{,}85$, $k_v=k_\omega=0{,}60$. Comparam-se o mapa
+original, que recebe velocidade relativa do centro, e o estendido, que
+recebe velocidade relativa do ponto da bola. O mesmo conjunto de matrizes
+é reutilizado nas duas versões.
+
+A simplicidade do caso elimina movimento da raquete e rotação entre
+referenciais como explicações para uma diferença. Os valores de saída
+estão registrados no arquivo de verificações do piloto. A interpretação
+física a seguir é uma derivação analítica sobre esses dados e sobre o código.
+
+\section{Resultados numéricos}
+\begin{table}[htbp]
+\centering
+\caption{Verificação da atitude no teste com velocidade angular variável.}
+\begin{tabular}{rr}
+\toprule
+Passo (s)&Erro angular (rad)\\
+\midrule
+0,1000&$2{,}1914\times10^{-6}$\\
+0,0500&$1{,}3665\times10^{-7}$\\
+0,0250&$8{,}5299\times10^{-9}$\\
+0,0125&$5{,}3277\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+As razões sucessivas são próximas de 16, compatíveis com ordem quatro nesse
+problema. No teste constante, a diferença máxima de componentes para a
+solução exponencial foi zero na precisão registrada. Essas verificações
+são positivas para o integrador avaliado, sem certificar toda a simulação.
+
+As 18 soluções de busca mantiveram a classificação de viabilidade na malha
+mais fina, com 3/3 em cada uma das seis condições. A maior variação de
+$d_2$, $d_3$ ou folga entre os cinco passos e a referência mais fina foi
+$2{,}993\times10^{-5}$ m. A comparação usa apenas soluções selecionadas;
+não mede o erro de todas as trajetórias que a otimização poderia visitar.
+
+\begin{table}[htbp]
+\centering
+\caption{Saídas do contraexemplo com superfície parada. Velocidades em m/s;
+spin em rad/s. A entrada é $(1,0,-1)$ e o spin inicial é nulo.}
+\begin{tabular}{lrr}
+\toprule
+Mapa& $\vet v^+$&$\vet\omega^+$\\
+\midrule
+Original (v1)&$(0{,}4,0,0{,}85)$&$(0,30,0)$\\
+Estendido (v2)&$(1,0,0{,}85)$&$(0,30,0)$\\
+\bottomrule
+\end{tabular}
+\label{tab:contato}
+\end{table}
+
+\section{Análise de consistência do contato}
+\subsection{Relações necessárias de impulso}
+Para uma esfera rígida com momento de inércia isotrópico $I$, sob um único
+impulso pontual $\vet J$ aplicado no vetor $\vet r=-R\vet n$ a partir do centro,
+\begin{equation}
+m(\vet v^+-\vet v^-)=\vet J,\qquad
+I(\vet\omega^+-\vet\omega^-)=\vet r\times\vet J.
+\label{eq:impulso}
+\end{equation}
+Não há um binário de contato independente nessa hipótese. No mapa v2 da
+Tabela~\ref{tab:contato}, a variação de velocidade é somente normal:
+$\Delta\vet v=(0,0,1{,}85)$ m/s. Logo, $\vet J$ é paralelo à normal e
+$\vet r\times\vet J=0$. Entretanto, $\Delta\vet\omega=(0,30,0)$ rad/s.
+Isso contradiz a Equação~\ref{eq:impulso} para qualquer $I>0$.
+
+O contraexemplo é local: ele mostra a incompatibilidade da implementação v2
+com o contato pontual definido, não uma impossibilidade de outros modelos
+com deformação ou binários adicionais. Esses mecanismos adicionais não são
+especificados no mapa analisado e não podem ser presumidos para justificá-lo.
+
+\subsection{A mudança da velocidade do centro para a do ponto}
+Para normal $+z$, ponto de contato $\vet r=(0,0,-R)$ e superfície parada,
+considere o par tangencial $v_x$ e $\omega_y$. O mapa original implementa
+\begin{align}
+v_x^+&=(1-k_v)v_x^-+k_vR\omega_y^-,\\
+\omega_y^+&=\frac{k_\omega}{R}v_x^-+(1-k_\omega)\omega_y^-.
+\label{eq:original}
+\end{align}
+A velocidade do ponto da bola é $s_x=v_x-R\omega_y$. O mapa estendido
+substitui $v_x^-$ por $s_x^-$ nas mesmas matrizes e, ao final, reconstrói
+$v_x^+=s_x^++R\omega_y^+$. Fazendo essa substituição, obtém-se
+\begin{equation}
+v_x^+=(1-k_v+k_\omega)v_x^-
++2R(k_v-k_\omega)\omega_y^-.
+\label{eq:estendido}
+\end{equation}
+Portanto, para $k_v=k_\omega$, resulta $v_x^+=v_x^-$, mesmo que a equação
+de spin ainda produza uma variação não nula. A igualdade não é um efeito de
+passo de integração: decorre algebricamente do mapa. A mudança de variável
+exigiria rederivar as matrizes, em vez de apenas reutilizá-las.
+
+\subsection{O mapa original também precisa de revisão}
+O mapa v1 não é automaticamente validado por diferir de v2. Da
+Equação~\ref{eq:original},
+\begin{equation}
+\Delta v_x=-k_v(v_x^--R\omega_y^-),\qquad
+\Delta\omega_y=\frac{k_\omega}{R}(v_x^--R\omega_y^-).
+\end{equation}
+Pela Equação~\ref{eq:impulso}, a relação necessária é
+\begin{equation}
+I k_\omega=mR^2 k_v.\label{eq:inercia}
+\end{equation}
+Se ambos os acoplamentos são iguais e não nulos, a identidade exige
+$I=mR^2$. Esse valor não corresponde, por exemplo, à esfera maciça homogênea
+($I=2mR^2/5$) ou à casca esférica fina homogênea ($I=2mR^2/3$).
+Logo, escolher um modelo de inércia e conferir os coeficientes também é
+necessário para v1. Trata-se de condição necessária de consistência, não
+de uma calibração completa do impacto.
+
+\subsection{Normal da face e direção de voo}
+Os nove impactos controlados preservaram a componente normal do spin
+dentro de $10^{-10}$ rad/s e apresentaram saídas iguais, por comparação
+numérica, ao variar o punho com braço de alavanca nulo. São propriedades
+coerentes com a estrutura do código. Contudo, no caso com spin alinhado ao
+voo, sua projeção na direção da velocidade passou de 300 para cerca de
+$-303{,}61$ rad/s. A invariância da componente normal não implica
+invariância da projeção na trajetória, pois as direções não coincidem e
+a velocidade muda no impacto.
+
+\section{Discussão e caminho de revisão}
+Os resultados numéricos e o contraexemplo físico coexistem sem contradição:
+um integrador pode aproximar bem as equações de um modelo cujo impacto é
+inadequado. A pequena sensibilidade do pouso ao passo avalia estabilidade
+computacional das soluções selecionadas, sem validar os parâmetros ou as
+leis de contato.
+
+Uma revisão deve declarar a geometria do contato e o momento de inércia;
+calcular a velocidade relativa do ponto uma única vez; determinar o impulso
+normal por uma lei de restituição; definir o impulso tangencial segundo
+uma hipótese explícita de atrito ou elasticidade; e atualizar centro e spin
+pelo mesmo impulso. Em seguida, devem ser verificados contato puramente
+normal, braço de alavanca nulo, consistência de referenciais e relações
+de impulso. Uma análise de energia precisa considerar o trabalho da raquete.
+
+Essa sequência é uma proposta de desenvolvimento, não uma correção
+implementada neste artigo. Calibração e validação exigiriam dados físicos.
+O tamanho amostral das buscas é pequeno, há uma única entrada, os eventos
+usam interpolação e não se avaliou alcançabilidade robótica. A atribuição
+dos modelos originais na literatura também precisa de conferência: o
+problema demonstrado pertence à implementação examinada.
+
+\section{Conclusão}
+A verificação da atitude foi compatível com ordem quatro e o refinamento
+dos voos de saída preservou a viabilidade das soluções selecionadas.
+Entretanto, o contato estendido violou uma consequência necessária do
+modelo de impulso pontual. A derivação mostrou como essa inconsistência
+decorre da reutilização de matrizes após mudar a variável de velocidade,
+e estabeleceu uma condição adicional de inércia para revisar o mapa original.
+
+A conclusão é que precisão numérica e consistência física precisam ser
+examinadas separadamente. O simulador oferece um caso didático para essa
+distinção, mas seus golpes otimizados não devem ser tratados como previsões
+físicas validadas antes da revisão e de nova avaliação experimental.
+
+\appendix
+\section{Rastreabilidade}
+Os valores da Tabela~\ref{tab:contato} e os erros angulares estão em
+\arquivo{resultados/piloto_2026-10-25/verificacoes.json}. O resumo de
+sensibilidade está em \arquivo{resultados/resumo_2026-10-25/sensibilidade.json}.
+O contato v2 é definido na célula 24 do notebook 03; as matrizes, na célula 5.
+Os índices são contados a partir de zero. A derivação das
+Equações~\ref{eq:estendido} e~\ref{eq:inercia} é uma análise desta redação,
+identificada separadamente dos testes numéricos já registrados.
+Nenhuma nova campanha de otimização ou validação física foi realizada
+para produzir este manuscrito.
+
+\input{../referencias.tex}
+\end{document}

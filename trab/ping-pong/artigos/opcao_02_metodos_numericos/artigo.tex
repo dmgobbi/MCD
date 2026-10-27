@@ -1,0 +1,270 @@
+\input{../preambulo.tex}
+\title{Simulação e otimização de golpes de tênis de mesa com spin: uma aplicação de métodos numéricos}
+\begin{document}
+\maketitle
+\situacao
+
+\begin{abstract}
+A simulação de golpes de tênis de mesa reúne integração de equações diferenciais,
+representação de rotações, modelagem de impactos e otimização não linear. Este
+trabalho apresenta um estudo computacional desses componentes, empregando
+quaternions para representar a atitude da bola, integração
+Runge--Kutta--Munthe-Kaas para sua evolução e evolução diferencial para buscar
+golpes sujeitos a restrições geométricas. Os experimentos incluem nove variações
+controladas no impacto, verificação de convergência do integrador e comparação
+de políticas de parada em 18 buscas. Em um problema de referência com velocidade
+angular variável, reduzir o passo pela metade diminuiu o erro angular em
+aproximadamente 16 vezes, comportamento compatível com ordem quatro. Nas buscas,
+a primeira solução viável exigiu menos avaliações, enquanto a execução completa
+produziu menor erro de pouso mediano. A análise identificou também uma
+inconsistência no mapa estendido de contato. O conjunto constitui uma aplicação
+didática de métodos numéricos e explicita a distinção entre precisão da integração,
+comportamento da otimização e adequação física do modelo.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} métodos numéricos; quaternions; integração
+geométrica; otimização; spin.
+
+\section{Introdução}
+Um simulador de tênis de mesa conecta objetos matemáticos de naturezas
+diferentes. O voo é descrito por uma equação diferencial; a atitude pertence ao
+conjunto dos quaternions unitários; o impacto produz mudanças instantâneas de
+velocidade e spin; e a escolha do golpe é um problema de busca. Essa combinação
+permite estudar como métodos numéricos se articulam em uma aplicação concreta.
+
+Na literatura, a geração de golpes pode incluir trajetórias de robôs e tempo
+de interceptação~\cite{koc}. Aqui, o objetivo é didático: explicar e verificar
+componentes dos notebooks locais de MCD~\cite{local}, mantendo a interceptação
+fixa. A pergunta é como integração, contato e otimização contribuem para o
+comportamento observado e quais evidências sustentam cada componente.
+
+O trabalho organiza três experimentos complementares. O primeiro avalia a
+atitude em um problema com referência independente. O segundo examina efeitos
+de spin, punho e braço de alavanca no instante do impacto. O terceiro compara
+políticas de parada na busca de golpes. A análise não atribui ao integrador de
+atitude uma influência sobre o pouso que não existe nas equações implementadas.
+
+\section{Fundamentação e modelo computacional}
+\subsection{Translação e integração RK4}
+O estado de translação é $\vet y=(\vet p,\vet v)$ e sua dinâmica é
+\begin{equation}
+\dot{\vet p}=\vet v,\qquad
+\dot{\vet v}=-g\vet e_z-\alpha\norm{\vet v}\vet v+
+\beta(\vet\omega\times\vet v),
+\end{equation}
+com $\alpha=\rho C_D A/(2m)$, $\beta=\rho C_L A R/(2m)$ e
+$A=\pi R^2$. Utilizam-se $m=0{,}0027$ kg, $R=0{,}020$ m,
+$\rho=1{,}225$ kg/m$^3$, $C_D=0{,}4$, $C_L=0{,}20$ e
+$g=9{,}80665$ m/s$^2$. O spin permanece constante em cada segmento de voo.
+São valores do cenário, sem calibração experimental local.
+
+Para uma equação $\dot{\vet y}=F(t,\vet y)$, o RK4 combina quatro estágios:
+\begin{equation}
+\vet y_{n+1}=\vet y_n+
+\frac h6(\vet k_1+2\vet k_2+2\vet k_3+\vet k_4).
+\end{equation}
+Essa combinação ocorre no espaço vetorial do estado de translação. O contato
+com a mesa é detectado pelo cruzamento descendente de $z=R$, estimando-se a
+fração de passo por interpolação linear e reintegrando até ela. Assim, a ordem
+do integrador no voo não estabelece automaticamente a mesma ordem para a
+localização do evento.
+
+\subsection{Quaternions e integração da atitude}
+Adota-se $q=(q_0,\vet q)$, com escalar primeiro, $\norm q=1$ e produto
+$\otimes$. Um vetor é rotacionado por $q\otimes(0,\vet v)\otimes q^*$.
+Com velocidade angular expressa no mundo, a cinemática é
+\begin{equation}
+\dot q=\frac12(0,\vet\omega)\otimes q.
+\end{equation}
+A formulação RKMK para quaternions é discutida por Sveier, Sjøberg e
+Egeland~\cite{sveier}. No código, a atualização é construída a partir de uma
+coordenada logarítmica $\vet u$:
+\begin{equation}
+q_{n+1}=\exp_q(\vet u)\otimes q_n,\qquad
+\exp_q(\vet u)=\left(\cos\norm{\vet u},
+\frac{\sin\norm{\vet u}}{\norm{\vet u}}\vet u\right).
+\end{equation}
+Os estágios em $\vet u$ recebem a correção do Jacobiano inverso esquerdo,
+\begin{equation}
+\Psi_l^{-1}(\vet u)=\frac12\left[I-[\vet u]_\times+
+\frac{1-\norm{\vet u}\cot\norm{\vet u}}{\norm{\vet u}^2}
+[\vet u]_\times^2\right],
+\end{equation}
+com expansão em série perto de zero. O fator $1/2$ corresponde à coordenada
+logarítmica do quaternion, não ao vetor de rotação completo. Há também
+normalização explícita no retorno da implementação; observar norma unitária
+após esse procedimento não constitui, isoladamente, prova de precisão angular.
+
+Para $\vet\omega$ constante, a solução de um passo é
+$q(t+h)=\exp_q(h\vet\omega/2)\otimes q(t)$. Esse caso oferece uma
+referência analítica simples. Para testar direções variáveis, usa-se uma segunda
+equação, distinta da dinâmica de spin constante do voo.
+
+\subsection{Impacto e busca de parâmetros}
+A velocidade de um ponto da raquete é
+\begin{equation}
+\vet v_{rP}=\vet v_r+\vet\omega_r\times Q_r\vet d,
+\end{equation}
+onde $Q_r$ é a matriz de rotação da face e $\vet d$ é o braço de alavanca local.
+Se $\vet d=\vet0$, o termo angular desaparece. O mapa original aplica uma
+transformação linear em blocos às velocidades relativas locais:
+\begin{equation}
+\begin{bmatrix}\vet u^+\\\vet\omega^+\end{bmatrix}
+=\begin{bmatrix}A&B\\C&D\end{bmatrix}
+\begin{bmatrix}\vet u^-\\\vet\omega^-\end{bmatrix}.
+\end{equation}
+A versão estendida muda $\vet u$ para usar a velocidade do ponto da bola,
+mantendo as matrizes. Essa mudança será considerada criticamente na discussão.
+
+Para o alvo, oito parâmetros controlam inclinações da face, velocidades,
+punho e ponto de contato local. A evolução diferencial do SciPy~\cite{de}
+busca diminuir as distâncias normalizadas a um portal na rede e ao alvo,
+acrescidas de penalidades de geometria e velocidade. É uma otimização sobre
+o simulador, sem solução de cinemática de um braço robótico.
+
+\section{Metodologia experimental}
+\subsection{Experimento de atitude}
+O quaternion inicial é a normalização de $(0{,}7,0{,}1,-0{,}3,0{,}6)$.
+No teste constante, usa-se $\vet\omega=(1{,}3,-2{,}7,4{,}1)$ rad/s e
+$h=0{,}017$ s. No teste variável, integra-se de 0 a 1 s com
+\begin{equation}
+\vet\omega(t)=(\sin t,1+t,\cos 2t)\ \mathrm{rad/s}.
+\end{equation}
+A referência é calculada por DOP853 em \arquivo{solve_ivp}~\cite{ivp}, com
+tolerâncias relativa $10^{-12}$ e absoluta $10^{-14}$. Essa é uma referência
+numérica de maior precisão, não uma expressão exata do caso variável.
+
+Para $\delta q=q_h\otimes q_{\rm ref}^*$, mede-se
+\begin{equation}
+e(h)=2\operatorname{atan2}(\norm{\delta\vet q},|\delta q_0|),\qquad
+p_{\rm obs}=\log_2\frac{e(h)}{e(h/2)}.
+\end{equation}
+O valor absoluto trata $q$ e $-q$ como a mesma atitude.
+
+\subsection{Experimento de impacto}
+São nove casos determinísticos: base; backspin $(0,-250,0)$ rad/s; sidespin
+$(0,0,400)$ rad/s; spin de módulo 300 rad/s alinhado ao voo; spin de mesmo
+módulo alinhado à normal; punho nulo; punho de 14 rad/s; e braço nulo com
+punho de 0 e 14 rad/s. A base usa spin $(0,300,60)$ rad/s e punho 7 rad/s.
+Pose e velocidade de entrada no impacto são mantidas, variando-se o spin
+diretamente nesse instante. Não se refaz a chegada para cada spin e não se
+simula um chop completo. Usam-se $e_R=0{,}85$ e acoplamentos 0,60.
+
+Registram-se velocidade e spin de saída, variação da projeção do spin na
+normal da raquete e projeções nas direções de voo antes e depois do impacto.
+Essas direções são distintas e não devem ser confundidas.
+
+\subsection{Experimento de busca e refinamento}
+Na extensão do notebook 03, com alvo $(2{,}40,0{,}65)$ m e contato fixo,
+comparam-se primeira solução viável e orçamento completo, em três sementes
+por par de tolerâncias. Os pares rede/alvo são 5/6, 10/12 e 15/18 cm.
+Usam-se população 40, nove gerações após a inicial, até 400 avaliações e
+nenhum refinamento local. O passo de busca é $0{,}003$ s.
+
+A viabilidade exige passagem pelo portal, pouso no alvo e no lado adversário,
+cruzamento dentro da largura da rede e folga da parte inferior da bola de pelo
+menos 4 cm acima da fita. A preferência por saída mais rápida é uma penalidade
+suave. Com os parâmetros finais congelados, refinam-se apenas os voos de saída
+nos passos $0{,}0015$, $0{,}00075$, $0{,}0004$ e $0{,}0002$ s.
+
+\section{Resultados}
+\subsection{Convergência da atitude}
+\begin{table}[htbp]
+\centering
+\caption{Erro angular do RKMK no problema de velocidade angular variável.}
+\begin{tabular}{rrr}
+\toprule
+$h$ (s)& $e(h)$ (rad)& $p_{\rm obs}$ em relação ao passo anterior\\
+\midrule
+0,1000&$2{,}1914\times10^{-6}$&---\\
+0,0500&$1{,}3665\times10^{-7}$&4,003\\
+0,0250&$8{,}5299\times10^{-9}$&4,002\\
+0,0125&$5{,}3277\times10^{-10}$&4,001\\
+\bottomrule
+\end{tabular}
+\end{table}
+As razões são próximas de 16, compatíveis com ordem quatro no problema
+avaliado. No teste constante, a diferença máxima de componentes para o
+exponencial foi zero na precisão registrada. Isso não prova erro matemático
+nulo em aritmética exata ou em outros cenários.
+
+\subsection{Spin, normal e braço de alavanca}
+Com braço de alavanca não nulo, elevar o punho de 0 para 14 rad/s alterou a
+componente $y$ do spin de saída de aproximadamente $-30{,}56$ para
+$-26{,}92$ rad/s. Com braço nulo, as velocidades e os spins de saída para
+esses dois valores de punho coincidiram dentro da tolerância de comparação.
+Nos nove casos, a variação da componente normal do spin foi inferior a
+$10^{-10}$ rad/s na verificação executada.
+
+O alinhamento do spin com o voo não assegurou a invariância de sua projeção:
+no caso correspondente, a projeção passou de 300 para aproximadamente
+$-303{,}61$ rad/s, calculada nas direções de entrada e de saída. O sinal
+também reflete a mudança de direção da velocidade. Portanto, a invariância
+estrutural do mapa refere-se à normal da face, e não genericamente ao eixo
+instantâneo da trajetória.
+
+\subsection{Busca e sensibilidade do pouso}
+As medianas de avaliações até a primeira solução viável foram 215, 105 e
+105, respectivamente para os três pares de tolerâncias. As buscas completas
+usaram 400 avaliações em todos os casos. Seus erros de pouso medianos foram
+2,07, 2,28 e 1,87 cm, contra 4,89, 8,28 e 9,53 cm na primeira política.
+Todas as 18 soluções foram geometricamente viáveis na referência mais fina.
+
+A maior diferença de distância ao portal, erro de pouso ou folga, entre os
+cinco passos e a referência mais fina, foi de aproximadamente 0,030 mm.
+Não ocorreu mudança de classificação de viabilidade. Esses valores indicam
+pequena sensibilidade numérica dos diagnósticos para as soluções selecionadas,
+não uma demonstração global de convergência para toda a função objetivo.
+
+\section{Discussão}
+A aplicação evidencia três níveis de análise. O erro angular verifica a
+integração de atitude em um problema conhecido. Os impactos controlados
+verificam relações implementadas, como o desaparecimento do efeito do punho
+quando o braço é nulo. A busca avalia um procedimento computacional sujeito
+a tolerâncias. Um resultado em um desses níveis não substitui os demais.
+
+No voo implementado, spin constante gera uma atualização exponencial simples;
+a atitude $q$ não entra na força. Assim, a convergência de RKMK não explica
+menor erro de pouso, e não foi medida vantagem de RKMK sobre outro integrador
+para esse diagnóstico. O teste variável foi introduzido especificamente para
+avaliar o integrador em uma condição não trivial.
+
+Também há uma limitação física no contato estendido. Para raquete parada,
+entrada $(1,0,-1)$ m/s e spin nulo, v2 produz $(1,0,0{,}85)$ m/s e spin
+$(0,30,0)$ rad/s. Isso gera spin tangencial sem variação do momento linear
+tangencial, em desacordo com a hipótese de um único impulso pontual. Não se
+apresenta esse mapa como fisicamente validado. O mapa original também requer
+conferência dos acoplamentos com o momento de inércia adotado.
+
+Há apenas três sementes por condição, uma entrada de bola e ausência de
+medidas físicas locais. As tolerâncias mudam juntas e também escalonam o
+custo, impedindo a separação desses efeitos. Os testes de impacto não medem
+sucesso esportivo, e a norma unitária após normalização não basta para
+certificar o integrador. Essas limitações definem o alcance didático do estudo.
+
+\section{Conclusão}
+O estudo articulou integração de translação, representação de rotações,
+impacto e otimização em uma aplicação reproduzível. A verificação de atitude
+foi compatível com ordem quatro; os impactos evidenciaram a função do braço
+de alavanca e a distinção entre normal da face e direção de voo; e as buscas
+ilustraram o compromisso entre precisão e número de avaliações.
+
+A análise física encontrou uma inconsistência que impede tratar os golpes
+otimizados como previsões validadas. O próximo desenvolvimento deve revisar
+o contato e repetir os experimentos. Comparações entre integradores, testes
+com spin variável no próprio modelo de voo e outras entradas permanecem
+possibilidades futuras, sem resultados atribuídos a elas nesta versão.
+
+\appendix
+\section{Artefatos de reprodução}
+As verificações de atitude estão em
+\arquivo{resultados/piloto_2026-10-25/verificacoes.json}; os nove casos de
+impacto, em \arquivo{resultados/impactos_2026-10-25/impactos.json}; e a
+agregação das buscas, em \arquivo{resultados/resumo_2026-10-25/resumo.csv}.
+Os executores são \arquivo{experimentos.py}, \arquivo{experimentos_impacto.py}
+e \arquivo{resumir_experimentos.py}. Os manifestos registram versões e hashes.
+Esta redação usa os resultados existentes, sem nova execução de buscas.
+A referência de atitude verifica o núcleo compartilhado do notebook 03;
+isso não equivale a executar integralmente o notebook 01 e suas animações.
+
+\input{../referencias.tex}
+\end{document}

@@ -1,0 +1,229 @@
+\input{../preambulo.tex}
+\title{Precisão e esforço computacional na busca de golpes de tênis de mesa: um estudo numérico com tolerâncias de trajetória}
+\begin{document}
+\maketitle
+\situacao
+
+\begin{abstract}
+A busca de golpes de tênis de mesa pode ser formulada como um problema de
+satisfação de restrições de passagem pela rede e de pouso em uma região desejada.
+Este trabalho investiga a relação entre precisão e esforço computacional ao
+comparar duas políticas de busca por evolução diferencial: interrupção na primeira
+solução viável e execução até um orçamento fixo de avaliações. O simulador considera
+gravidade, arrasto, efeito Magnus e um mapa de transferência de velocidade e spin
+no impacto. Foram realizadas 18 buscas, combinando três pares de tolerâncias,
+três sementes e duas políticas. No cenário estudado, a parada antecipada apresentou
+medianas de 105 a 215 avaliações, enquanto a busca completa utilizou 400 avaliações
+e produziu menores erros de pouso. A reavaliação com passos menores preservou a
+classificação de viabilidade das soluções. Os resultados ilustram um compromisso
+entre esforço de busca e precisão, mas permanecem condicionados a um modelo de
+contato cuja consistência física requer revisão.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} otimização; evolução diferencial; tênis de mesa;
+simulação; parada antecipada.
+
+\section{Introdução}
+Definir um golpe exige relacionar o estado de chegada da bola às condições
+necessárias para devolvê-la a uma região desejada. No contexto robótico, a geração
+de golpes também precisa considerar quando interceptar a bola e se a trajetória
+é realizável. Koç, Maeda e Peters~\cite{koc} estudam esse problema por controle
+ótimo. O presente trabalho adota um recorte mais simples: fixa a interceptação e
+busca parâmetros instantâneos da raquete em um simulador local de MCD~\cite{local}.
+
+O ponto central é distinguir atingir uma região aceitável de aproximar o pouso
+do centro dessa região. Se o objetivo prático já foi atendido, continuar a busca
+pode produzir precisão adicional ao custo de mais avaliações. A pergunta
+investigada é: como o aperto conjunto das tolerâncias na rede e no alvo se
+relaciona com esse compromisso, para duas políticas de parada?
+
+A contribuição é um estudo piloto reproduzível de um problema numérico definido,
+com comparação pareada e reavaliação das soluções em passos menores. Não se
+propõe um novo algoritmo de evolução diferencial nem se apresenta validação de
+desempenho esportivo. A inconsistência de contato identificada durante a auditoria
+é tratada como uma restrição à interpretação física de todos os resultados.
+
+\section{Modelo e formulação do problema}
+\subsection{Dinâmica e cenário}
+O estado contém posição $\vet p$, velocidade $\vet v$, atitude representada por
+quaternion unitário $q$ e velocidade angular $\vet\omega$. No voo, o código integra
+\begin{align}
+\dot{\vet p}&=\vet v,\\
+\dot{\vet v}&=-g\vet e_z-
+ \frac{\rho C_D A}{2m}\norm{\vet v}\vet v+
+ \frac{\rho C_L A R}{2m}(\vet\omega\times\vet v),\label{eq:voo}\\
+\dot{\vet\omega}&=\vet 0.
+\end{align}
+Os coeficientes representam a parametrização implementada, sem calibração com
+medidas locais. Adotam-se $m=0{,}0027$ kg, $R=0{,}020$ m,
+$\rho=1{,}225$ kg/m$^3$, $C_D=0{,}4$, $C_L=0{,}20$,
+$A=\pi R^2$ e $g=9{,}80665$ m/s$^2$. A posição e a velocidade são
+integradas por RK4; a atitude utiliza RKMK, associado à formulação por
+quaternions de Sveier, Sjøberg e Egeland~\cite{sveier}. Como a força não depende
+de $q$, a atitude não realimenta a posição neste modelo.
+
+A mesa tem comprimento $L=2{,}74$ m e largura $W=1{,}525$ m, e a rede está
+em $x=L/2=1{,}37$ m, com altura $H=0{,}1525$ m. O cenário recebe uma bola em
+$(1{,}95,-0{,}05,0{,}55)$ m, com velocidade $(-8{,}5,0{,}10,-2{,}1)$ m/s
+e spin $(0,260,40)$ rad/s. Após o primeiro quique, fixa-se um intervalo de
+$0{,}20$ s até o contato. O contato calculado fica aproximadamente em
+$(-0{,}24175,-0{,}03914,0{,}38958)$ m; a coordenada negativa de $x$ coloca-o
+atrás da extremidade da mesa, sem implicar uma restrição de alcance implementada.
+
+O alvo de pouso é $P_3=(2{,}40,0{,}65)$ m e o centro do portal na rede é
+$P_2=(1{,}37,0{,}38131,0{,}27250)$ m. O centro do portal é fixado ao variar seu
+raio. O horizonte de voo após o contato é de até $0{,}8$ s.
+
+\subsection{Variáveis de decisão e viabilidade}
+São oito variáveis: duas inclinações da face, três componentes de velocidade
+linear da raquete, velocidade angular de punho em $z$ e duas coordenadas do
+ponto de impacto na face. Os limites são, respectivamente,
+\begin{equation}
+[-25,5]^\circ,\ [-15,15]^\circ,\ [-9,-2],\ [-2,3],\ [1,6]\ \mathrm{m/s},
+\ [-12,12]\ \mathrm{rad/s},\ [-0{,}07,0{,}07]^2\ \mathrm m.
+\end{equation}
+As duas últimas coordenadas têm limites independentes, formando um quadrado
+no plano local. Isso não estabelece uma geometria circular da raquete.
+
+Sejam $\vet u=(y_{\rm rede},z_{\rm rede})$, $\vet c=P_{2,yz}$ e
+$\vet\ell=(x_{\rm pouso},y_{\rm pouso})$. Definem-se
+\begin{equation}
+d_2=\norm{\vet u-\vet c},\qquad
+d_3=\norm{\vet\ell-P_3},\qquad
+f=z_{\rm rede}-R-H.
+\end{equation}
+Uma solução é aceita se existem cruzamento da rede e evento descendente de
+pouso, $d_2\leq T_2$, $d_3\leq T_3$, $f\geq0{,}04$ m,
+$L/2<x_{\rm pouso}<L$, $|y_{\rm pouso}|\leq W/2$ e
+$|y_{\rm rede}|\leq W/2$. A geometria avalia o centro nos limites laterais;
+não modela toda a interação da bola com bordas e postes. A esfera desenhada
+no contato não participa da otimização: apenas dois portais são ativos.
+
+\subsection{Custo e políticas de busca}
+O custo preservado do notebook é
+\begin{equation}
+J(\vet\theta)=\left(\frac{d_2}{T_2}\right)^2+
+\left(\frac{d_3}{T_3}\right)^2+P_{\rm geo}+P_{\rm rede}
++\frac12\max(0,s_{\text{entrada}}-s_{\text{saída}})^2.\label{eq:custo}
+\end{equation}
+$P_{\rm geo}$ penaliza ausência de cruzamento ou pouso e posições fora da mesa.
+$P_{\rm rede}$ penaliza baixa altura de passagem; sua expressão original usa a
+altura do centro. A aceitação, separada do custo, usa a folga inferior $f$.
+Os pesos são heurísticos e não constituem uma energia física; sua especificação
+executável é a função \arquivo{cost_function_v2} do notebook 03.
+
+Ambas as políticas usam esse custo e o mesmo mapa v2. A política de primeira
+viável interrompe na primeira avaliação aceita; a de orçamento completo retorna
+o menor custo encontrado ao término. A implementação de evolução diferencial
+é a do SciPy~\cite{de}. Mantêm-se a estratégia padrão da chamada, os limites,
+a população, a semente e a ausência de refinamento local. Não se compara
+diretamente o notebook 02 ao 03, pois essa comparação também alteraria o mapa
+de contato e a dimensionalidade.
+
+\section{Procedimento experimental}
+Foram avaliados $(T_2,T_3)=(0{,}05,0{,}06)$, $(0{,}10,0{,}12)$ e
+$(0{,}15,0{,}18)$ m, com sementes 0, 1 e 2. A população contém 40 indivíduos:
+o multiplicador de população 5 é aplicado às oito variáveis. Nove gerações,
+além da população inicial, fornecem até 400 avaliações. Usam-se
+\arquivo{tol=0}, \arquivo{atol=0} e \arquivo{polish=False}. Cada semente é
+reutilizada nas duas políticas, constituindo uma comparação pareada do prefixo
+da busca. Há 18 execuções, mas somente nove pares, com três pares por condição.
+
+A busca usa passo $0{,}003$ s. Cada vetor final é congelado e reavaliado com
+passos $0{,}003$, $0{,}0015$, $0{,}00075$, $0{,}0004$ e $0{,}0002$ s.
+A malha mais fina é uma referência interna, não uma solução exata. O cenário
+de chegada permanece aquele previamente calculado pelo notebook; o refinamento
+avalia o voo de saída, sem refazer toda a aproximação em cada passo.
+
+Registram-se avaliações, tempo, parâmetros, distâncias aos portais, velocidades
+e viabilidade. Cada chamada do objetivo integra duas vezes para obter custo e
+diagnósticos. Por isso, o número de avaliações conta chamadas do objetivo e os
+tempos incluem instrumentação. O teste de atitude usa ainda uma referência
+DOP853, disponibilizada por \arquivo{solve_ivp}~\cite{ivp}, como verificação
+auxiliar; não há alegação de aceleração por troca de integrador nesta comparação.
+
+\section{Resultados}
+\begin{table}[htbp]
+\centering\small
+\caption{Medianas de três sementes por condição. PV: primeira viável; OC:
+orçamento completo. Erro de pouso reavaliado em $0{,}0002$ s.}
+\begin{tabular}{rrrrrrr}
+\toprule
+$T_2/T_3$ (cm)& $N_{\rm PV}$ & $N_{\rm OC}$ & $d_{3,\rm PV}$ (cm)&
+$d_{3,\rm OC}$ (cm)& $t_{\rm PV}$ (s)& $t_{\rm OC}$ (s)\\
+\midrule
+5/6 &215&400&4,89&2,07&12,72&21,60\\
+10/12&105&400&8,28&2,28&8,26&22,14\\
+15/18&105&400&9,53&1,87&7,50&21,93\\
+\bottomrule
+\end{tabular}
+\label{tab:busca}
+\end{table}
+As 18 soluções finais satisfizeram o critério geométrico na malha mais fina,
+resultando em 3/3 por política e por par de tolerâncias. Não houve mudança da
+classificação entre a malha de busca e a mais fina. Considerando todos os cinco
+passos, a maior diferença de $d_2$, $d_3$ ou folga em relação à referência foi
+$2{,}993\times10^{-5}$ m, aproximadamente $0{,}030$ mm.
+
+Na Tabela~\ref{tab:busca}, a razão entre as medianas de avaliações corresponde
+a reduções descritivas de $46{,}25\%$, $73{,}75\%$ e $73{,}75\%$ em relação
+a 400. Essas porcentagens não são medianas de reduções pareadas nem estimativas
+para outras entradas. A busca completa obteve menor erro de pouso mediano
+nas três condições. O resultado é compatível com o fato de a primeira política
+buscar suficiência geométrica, enquanto a segunda continua reduzindo o custo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../../resultados/resumo_2026-10-25/piloto.pdf}
+\caption{Avaliações e erro de pouso: medianas e intervalos interquartis de três
+sementes. A linha une condições discretas, sem ajuste de uma lei contínua.}
+\end{figure}
+
+\section{Discussão e limitações}
+O aperto de tolerâncias foi acompanhado por maior mediana de avaliações até
+uma solução viável. Entretanto, os dois raios variam juntos e também normalizam
+o custo na Equação~\ref{eq:custo}. Como as penalidades não recebem necessariamente
+o mesmo fator, mudar os raios altera a paisagem de busca em relação a essas
+penalidades. Não é possível isolar o efeito individual de cada raio nem atribuir
+todo o comportamento exclusivamente ao critério de aceitação.
+
+O tamanho amostral é reduzido, os dados usam uma única bola de entrada e o
+critério não exige uma velocidade mínima de saída como restrição rígida.
+As sementes medem variabilidade da busca, não incerteza perceptual ou física.
+Os tempos não demonstram aplicabilidade em tempo real e o sucesso geométrico
+não incorpora cinemática de um braço ou colisões completas com a rede.
+
+A limitação principal é o mapa de contato. Em um teste com superfície parada,
+velocidade inicial $(1,0,-1)$ m/s e spin nulo, v2 devolve velocidade
+$(1,0,0{,}85)$ m/s e spin $(0,30,0)$ rad/s. Nesse cenário, a transferência
+de spin sem variação de momento linear tangencial é incompatível com a
+hipótese de um único impulso pontual tangencial. Portanto, os resultados
+caracterizam a busca sobre o simulador existente e não estabelecem que os golpes
+calculados sejam fisicamente realizáveis. O refinamento de passo não resolve
+esse problema de formulação.
+
+\section{Conclusão}
+No piloto, interromper a evolução diferencial na primeira solução viável exigiu
+menos avaliações, enquanto completar o orçamento produziu pousos mais próximos
+do centro do alvo. As soluções mantiveram a viabilidade ao refinar o voo de
+saída. A resposta à pergunta é, portanto, condicional: tolerâncias e política
+de parada estiveram associadas ao compromisso entre precisão e esforço neste
+cenário, sem evidência de generalização ou validade física dos golpes.
+
+A continuidade exige revisar o contato, congelar a versão do modelo e repetir
+a comparação com mais sementes e entradas. Uma grade que varie cada raio
+independentemente, separando o escalonamento do custo dos limites de aceitação,
+permitirá uma análise mais específica do efeito das tolerâncias.
+
+\appendix
+\section{Rastreabilidade e reprodução}
+Os dados são os três diretórios \arquivo{resultados/piloto_2026-10-25*};
+a agregação está em \arquivo{resultados/resumo_2026-10-25/resumo.csv}.
+Os manifestos registram Python 3.12.3, NumPy 2.5.2, SciPy 1.18.1, sementes,
+limites e hashes do notebook e do executor. Os arquivos foram conferidos para
+esta redação, sem novas buscas. Os scripts \arquivo{experimentos.py} e
+\arquivo{resumir_experimentos.py} reproduzem busca e agregação; os comandos
+completos constam no README de \arquivo{trab/ping-pong}. A origem dos notebooks,
+os autores e o formato final da disciplina requerem revisão acadêmica.
+
+\input{../referencias.tex}
+\end{document}
