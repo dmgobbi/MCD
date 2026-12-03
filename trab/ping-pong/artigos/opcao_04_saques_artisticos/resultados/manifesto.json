@@ -1,0 +1,61 @@
+{
+  "data": "2026-12-03",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "numpy": "2.5.2",
+  "matplotlib": "3.11.1",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "celulas_executadas_base_zero": [
+    2,
+    4,
+    7,
+    9,
+    13,
+    15
+  ],
+  "entradas": {
+    "saques_artisticos_matematica(1).ipynb": "7a90dcfba6a7d641cf24b3e995390abc578b4b815c692ad79bade70db754d025",
+    "relatorio-2.pdf": "bb157d7e3f137710258fb164ddd285d32782f28d9753d4840cff98a03c76ab2d",
+    "observacoes_video.csv": "316c1ceda95530703bea7ba7973b3763ee2d1fa7d305add58b41d1c70dfaecba",
+    "video_referencia.json": "ec5c77919491eae50b93ab6c4dad3385835066e7c1bad1539e3744bfe20faec8"
+  },
+  "script_sha256": "c54524718c78a1873269e569ff4b9077b63327fccebcb50d1a10f380133a3543",
+  "estado_inicial": {
+    "p": [
+      1.4900000000000002,
+      0,
+      0.020001
+    ],
+    "v": [
+      1.6,
+      0,
+      -1.0
+    ],
+    "spins": {
+      "sem_spin": [
+        0,
+        0,
+        0
+      ],
+      "backspin": [
+        0,
+        -480,
+        0
+      ],
+      "misto": [
+        180,
+        -480,
+        0
+      ]
+    }
+  },
+  "saidas": {
+    "duracao.csv": "93f70e2c9b970b752f479467f4bed8ef8119c49ae6e0b95f90a3d081f0877508",
+    "inicializacao.txt": "384cbb10fa581f7cf6bb60a19371e3a6eccc8c8698eb320a75c941cc0f64d33c",
+    "quiques.csv": "51d3e2340cc2dc4596c0b6ac50ced5e2dbf2a2038484230d541a5cd1606a13db",
+    "resumo.json": "b9c93adb2bec601c89722748434000766308d28657321a7e90f0135701fac325",
+    "saturacao.csv": "204ee24678c7578fed79b6f77506b98f4189a8f78657f6b6a36b82806b0847fa",
+    "trajetoria_backspin.npz": "27923d484e87e5d2c92fdb0bf87e5c084a98080a6c0281ffc854bb641ce9bc1f",
+    "trajetoria_misto.npz": "3cb2d355fd451c4408c253d131c33debc25c99a837a78fbe8a59fe486ffcd065",
+    "trajetoria_sem_spin.npz": "12214baad3563297607108f29c341b056b7d3e205861c858080ab5fef25da4ab"
+  }
+}

@@ -1,0 +1,364 @@
+\input{../preambulo.tex}
+\title{Do saque fantasma à simulação: backspin, atrito limitado e reversão no tênis de mesa}
+\date{3 de dezembro de 2026}
+\renewcommand{\situacao}{\begin{center}\small
+Estudo computacional da nova etapa de MCD.\\
+Comparação visual exploratória; parâmetros propostos, sem ajuste métrico ao vídeo.
+\end{center}}
+\begin{document}
+\maketitle
+\situacao
+\begin{abstract}
+O saque fantasma motiva o estudo do acoplamento entre translação e rotação de
+uma bola de tênis de mesa. Seguindo o exercício do notebook de saques artísticos,
+selecionamos um vídeo, registramos observações visuais aproximadas, propomos
+condições cinemáticas e reproduzimos o modelo fornecido. O voo combina gravidade,
+arrasto e Magnus; o contato usa força normal não linear e atrito sobre uma mancha
+finita. Em três cenários controlados, o backspin produz reversão longitudinal e
+sua combinação com spin tangencial produz deriva lateral. No cenário misto, a
+velocidade longitudinal muda de sinal na saída do quarto impacto, enquanto a
+coordenada lateral atinge aproximadamente $-0{,}344$ m no sexto evento. O contato
+não linear limita a resposta ao aumento de spin, ao contrário do mapa linear
+comparado. Um contraexemplo mostra que a reversão pode ocorrer em um único
+impacto: vários quiques são uma possibilidade dos parâmetros, e não uma
+necessidade universal. A comparação com o vídeo permanece qualitativa, pois
+não foram reconstruídas velocidades métricas ou identificados todos os contatos.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} saque fantasma; backspin; contato não linear;
+simulação; modelagem matemática.
+
+\section{Introdução}
+No saque fantasma, uma bola com backspin pode perder o avanço e retornar em
+direção à rede após interagir com a mesa. Sua aparência contraintuitiva torna
+essa situação adequada à modelagem: identificar observáveis, propor um estado
+cinemático e verificar quais aspectos o modelo consegue explicar. Mohammed,
+Lakhan e Comissiong~\cite{ghost} apresentam um modelo bidimensional do saque de
+Ma Lin organizado em fases de voo e contato. Essa referência contextualiza o
+fenômeno, sem validar os parâmetros empregados aqui.
+
+A nova etapa de MCD reúne o notebook \emph{A matemática do saque de efeito em
+tênis de mesa} e o relatório de Bortolon~\cite{notebook,bortolon}. Os materiais
+acrescentam contato não linear e análise de saques artísticos ao simulador
+anterior. A Seção 11 do notebook propõe escolher um vídeo, extrair observáveis,
+propor um estado da bola e comparar a trajetória simulada com a observada.
+Este artigo segue esse percurso com uma comparação visual exploratória,
+separando observação, hipótese e resultado numérico.
+
+A pergunta é: \emph{como o backspin e o impulso de atrito explicam a reversão,
+e até onde os exemplos fornecidos sustentam essa explicação?} O recorte começa
+com a bola chegando à mesa na metade adversária. Não são reconstruídos o
+lançamento inicial nem a raquete: isola-se o mecanismo de reversão, usando a
+etapa de ajuste direto do estado da bola prevista no exercício. A busca de
+parâmetros da raquete é um desafio opcional e não foi realizada.
+
+\section{Vídeo e observáveis aproximados}
+Escolhemos \emph{Table Tennis Serve Tutorial: Ma Lin ``Ghost'' Serve}, do canal
+PingSunday EmRatThich~\cite{video}. Foram examinados quadros entre aproximadamente
+$27{,}1$ e $27{,}8$ segundos de reprodução. A cópia inspecionada tinha resolução
+$640\times360$ e taxa nominal de 25 quadros/s; a inspeção usou amostragem de
+10 quadros/s. O vídeo é editado e a escala de câmera lenta não foi confirmada.
+Logo, tempo de reprodução não é tratado como tempo físico do saque.
+
+A Tabela~\ref{tab:video} registra leituras manuais do centro aproximado da mancha
+da bola, com origem no canto superior esquerdo. A coordenada $u$ cresce para a
+direita e $v$ para baixo. Adotamos tolerância visual estimada de oito pixels
+e tolerância temporal conservadora de $0{,}1$ s; não são intervalos de confiança
+estatísticos.
+\begin{table}[htbp]
+\centering
+\caption{Observação exploratória em coordenadas de imagem.}\label{tab:video}
+\begin{tabular}{rrr}
+\toprule
+Tempo no vídeo (s) & $u$ (pixels) & $v$ (pixels)\\
+\midrule
+27,1 & 462 & 227\\
+27,3 & 464 & 264\\
+27,5 & 450 & 258\\
+27,8 & 404 & 249\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Entre $27{,}3$ e $27{,}8$ s há recuo aparente de cerca de 60 pixels na coordenada
+horizontal. Isso motiva investigar um retorno, mas não determina isoladamente
+a velocidade longitudinal tridimensional. A variação inicial de dois pixels
+é menor que a incerteza adotada; não localizamos o instante de reversão a partir
+dessa coordenada. Legendas, desfoque e perspectiva impedem contagem segura de
+todos os quiques e estimativa confiável do desvio lateral físico. Os seis
+impactos simulados não são apresentados como contagem observada no vídeo.
+
+Propomos reproduzir perda de avanço e retorno, comparando um caso aproximadamente
+plano com uma extensão de deriva lateral. Os estados abaixo são hipóteses
+ilustrativas herdadas do notebook, sem conversão dos pixels em velocidade ou
+spin do atleta.
+
+\section{Modelo matemático}
+\subsection{Voo, spin e atitude}
+O eixo $x$ acompanha o comprimento da mesa, $y$ é lateral e $z$ vertical.
+A mesa ocupa $0\le x\le2{,}74$ m e $|y|\le0{,}7625$ m; a rede está em
+$x=1{,}37$ m. A bola tem massa $m=0{,}0027$ kg, raio $R=0{,}020$ m e inércia
+escalar $J=2mR^2/3$, na aproximação de casca esférica fina. O voo obedece a
+\begin{align}
+\dot{\vet p}&=\vet v,\\
+m\dot{\vet v}&=-mg\hat{\vet z}
+-\tfrac12\rho C_D A\norm{\vet v}\vet v
++\tfrac12\rho C_L A R(\vet\omega\times\vet v),\label{eq:voo}\\
+\dot{\vet\omega}&=0,\qquad A=\pi R^2.
+\end{align}
+Usamos $g=9{,}80665$ m/s$^2$, $\rho=1{,}225$ kg/m$^3$, $C_D=0{,}4$ e
+$C_L=0{,}20$, como no código. Magnus constante e ausência de decaimento de spin
+em voo são simplificações; não se simula Magnus inverso.
+
+A atitude é um quaternion unitário $q$. Para velocidade angular no mundo e
+atualizações multiplicadas à esquerda, a convenção compatível é
+$\dot q=\tfrac12(0,\vet\omega)\otimes q$. O código implementa uma atualização
+RKMK com exponencial de quaternion, inspirada em Sveier, Sjøberg e
+Egeland~\cite{sveier}. Alguns trechos da descrição do notebook escrevem a
+multiplicação à direita; explicitamos aqui a convenção implementada. O teste
+com velocidade angular constante não distingue sozinho convenções gerais nem
+demonstra ordem quatro para rotação variável. Neste estudo, a atitude visual
+da casca não determina a translação da esfera isotrópica.
+
+\subsection{Contato não linear}
+Para penetração normal $\delta>0$, a implementação usa
+\begin{equation}
+F_N=k_N\delta^n\max(0,1+c_N\dot\delta),\qquad F_N=0\text{ se }\delta\le0.
+\end{equation}
+Essa estrutura pertence à família de modelos de Hunt e Crossley~\cite{hunt}.
+Fixam-se $k_N=1{,}5\times10^6$ N/m$^n$ e $n=1{,}3$. A bisseção ajusta somente
+$c_N$, em s/m, para restituição normal alvo $e=0{,}93$ a 3 m/s. Trata-se de
+calibração interna de um parâmetro, não de identificação simultânea de rigidez
+e amortecimento a partir de dados experimentais.
+
+A mancha tem raio $a=\sqrt{R\delta}$. Uma grade polar de $10\times28$ pontos
+integra o atrito com pressão uniforme $p=F_N/(\pi a^2)$:
+\begin{equation}
+d\vet F_t=-\mu p\frac{\vet v_{\mathrm{local}}}
+{\norm{\vet v_{\mathrm{local}}}}\,dA,\qquad
+\vet v_{\mathrm{local}}=\vet v_t+\omega_n\hat{\vet n}\times\vet\rho.
+\end{equation}
+O torque inclui $(-R\hat{\vet n})\times\vet F_t$ e o momento torsional da mancha.
+Empregam-se $\mu_s=0{,}25$, $\mu_k=0{,}22$ e uma regularização para pequenas
+velocidades de deslizamento. Apesar da notação $\mu_s$, não se resolve uma
+restrição exata de aderência estática. A pressão uniforme não é o perfil
+hertziano completo. Por isso usamos a expressão \emph{modelo não linear
+implementado}, sem apresentá-lo como física completa. A atribuição a Rémond
+nos materiais fornecidos não foi confirmada bibliograficamente nesta redação.
+
+\subsection{Impulso e condição de reversão}
+Na análise plana idealizada, o deslizamento tangencial é $s=v_x-R\omega_y$.
+Se $\mathcal J_x$ é o impulso tangencial, então
+\begin{equation}
+v_x^+=v_x^-+\frac{\mathcal J_x}{m},\qquad
+\omega_y^+=\omega_y^--\frac{R\mathcal J_x}{J}.
+\end{equation}
+Impondo rolamento final, $v_x^+=R\omega_y^+$, obtém-se
+\begin{equation}
+v_{x,\mathrm{eq}}=\frac{3v_x^-+2R\omega_y^-}{5}.\label{eq:eq}
+\end{equation}
+Para $v_x^->0$, backspin corresponde a $\omega_y^-<0$. A desigualdade
+$3v_x^-+2R\omega_y^-<0$ prevê equilíbrio com velocidade negativa, \emph{se
+houver impulso suficiente para alcançá-lo}. Não garante o resultado de um
+impacto específico. Durante deslizamento,
+\begin{equation}
+|\mathcal J_t|\le\mu\mathcal J_N,\qquad
+\mathcal J_N\simeq m(1+e)|v_z^-|.\label{eq:impulso}
+\end{equation}
+A duração curta do contato não implica, isoladamente, necessidade de múltiplos
+quiques: uma força maior pode fornecer o impulso em menos tempo. No caso misto,
+as componentes longitudinal e lateral compartilham o mesmo limite vetorial.
+
+\section{Procedimento computacional}
+O executor lê apenas as células numéricas 2, 4, 7, 9, 13 e 15 do notebook,
+com índices a partir de zero. Não executa animações nem importa
+\arquivo{sequencer}, módulo não incluído nos dois arquivos novos. Usa as
+funções fornecidas de voo e contato, com passos de $4\times10^{-4}$ s no voo
+e $2\times10^{-6}$ s no contato.
+
+O estado comum, imediatamente \emph{antes} do impacto na mesa, é
+\begin{equation}
+\vet p_0=(1{,}49,0,0{,}020001)\ \mathrm m,\qquad
+\vet v_0=(1{,}6,0,-1{,}0)\ \mathrm{m/s}.
+\end{equation}
+O sinal vertical negativo diferencia esse estado de um estado pós-quique.
+Comparam-se $\vet\omega_0=(0,0,0)$, $(0,-480,0)$ e $(180,-480,0)$ rad/s,
+denominados sem spin, backspin e misto. O backspin equivale a aproximadamente
+76,4 rotações/s, valor proposto e não medido. Para esses valores,
+$v_{x,\mathrm{eq}}=-2{,}88$ m/s na Equação~\ref{eq:eq}.
+
+Acompanhamos seis eventos por cenário e rejeitamos contatos fora do retângulo
+da mesa. Preservamos o encadeamento simplificado do notebook: seu wrapper de
+contato descarta a posição final e não avança o relógio do voo pela duração do
+impacto. Portanto, reproduzimos esse esquema sem alegar integração híbrida
+completa. Registramos posições, instantes e velocidades antes e depois do
+contato, evitando confundir os dois estados.
+
+Os ensaios adicionais comparam mapa linear e EDO para quatro spins, ajustam a
+duração em nove velocidades, refinam simultaneamente os passos de voo e contato
+pela metade no caso misto e testam reversão em um impacto. Manifesto, hashes,
+parâmetros e registros acompanham o código.
+
+\section{Resultados}
+\subsection{Reversão e deriva lateral}
+A Tabela~\ref{tab:quiques} mostra o cenário misto. A primeira inversão de
+$v_x^+$ ocorre no evento 4: a velocidade passa de $+0{,}341$ para
+$-0{,}0356$ m/s. O notebook imprime a velocidade \emph{antes} de cada impacto,
+marcando reversão somente no evento 5. A diferença decorre do instante de
+observação, não de trajetórias incompatíveis.
+\begin{table}[htbp]
+\centering
+\caption{Cenário misto: posição no evento e velocidades antes/depois do contato.}
+\label{tab:quiques}
+\begin{tabular}{rrrrr}
+\toprule
+Evento & $x$ (m) & $y$ (m) & $v_x^-$ (m/s) & $v_x^+$ (m/s)\\
+\midrule
+1 & 1,490 & 0,000 & 1,600 & 1,185\\
+2 & 1,731 & $-0,029$ & 1,150 & 0,749\\
+3 & 1,875 & $-0,081$ & 0,734 & 0,346\\
+4 & 1,937 & $-0,152$ & 0,341 & $-0,0356$\\
+5 & 1,929 & $-0,240$ & $-0,0350$ & $-0,401$\\
+6 & 1,859 & $-0,344$ & $-0,394$ & $-0,750$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sem spin inicial, $v_x^+$ permanece positiva no sexto evento, em aproximadamente
+$0{,}893$ m/s. No backspin puro, muda de sinal após o quarto impacto e chega a
+$-0{,}866$ m/s no sexto. A Figura~\ref{fig:traj} distingue reversão e deriva.
+Todos os seis eventos de cada cenário permanecem no retângulo da mesa.
+No caso misto, $|y_6|=0{,}344<0{,}7625$ m: esta janela não demonstra saída
+lateral nem saída próxima à rede.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{trajetorias.pdf}
+\caption{Velocidade pós-impacto, deriva lateral e trajetória em vista superior.
+Todas as curvas são simuladas.}\label{fig:traj}
+\end{figure}
+
+A Figura~\ref{fig:comparacao} coloca a observação visual e a hipótese simulada
+em painéis separados, com suas unidades originais. O recuo na imagem é
+qualitativamente compatível com retorno, mas não calculamos erro métrico entre
+vídeo e simulação. Isso exigiria eventos correspondentes, calibração espacial
+e escala temporal. A deriva do cenário misto é uma extensão simulada, não
+uma característica medida no trecho escolhido.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{comparacao_visual.pdf}
+\caption{Comparação exploratória: coordenada da imagem e posição simulada.
+As origens, coordenadas e escalas temporais são distintas.}\label{fig:comparacao}
+\end{figure}
+
+\subsection{Atrito limitado, duração e sensibilidade}
+Para $\vet v^-=(-3,0,-2)$ m/s e $\vet\omega^-=(\omega_x,0,0)$, a
+Tabela~\ref{tab:saturacao} reproduz a diferença entre o mapa linear e a EDO.
+O mapa cresce proporcionalmente ao spin; a resposta não linear tende a um
+patamar limitado pelo atrito. Comparam-se implementações locais, sem atribuir
+aos artigos publicados a exatidão das matrizes transcritas.
+\begin{table}[htbp]
+\centering
+\caption{Velocidade lateral após impacto em função do spin tangencial.}
+\label{tab:saturacao}
+\begin{tabular}{rrr}
+\toprule
+$\omega_x$ (rad/s) & $v_y^+$ linear (m/s) & $v_y^+$ não linear (m/s)\\
+\midrule
+50 & $-0,320$ & $-0,272$\\
+150 & $-0,960$ & $-0,608$\\
+300 & $-1,920$ & $-0,769$\\
+600 & $-3,840$ & $-0,834$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na varredura normal sem atrito, de $0{,}5$ a 16 m/s, a duração diminui de
+$0{,}5555$ para $0{,}3640$ ms. O ajuste $t_c=av^b$ resulta em $b=-0{,}1227$.
+O expoente elástico ideal $(1-n)/(1+n)$ vale $-0{,}1304$ para $n=1{,}3$;
+com o expoente hertziano clássico $n=1{,}5$, seria $-0{,}2$. Essa proximidade
+verifica comportamento da implementação, sem comprovar a lei da bola real ou
+a necessidade de vários quiques.
+
+Ao reduzir os passos à metade, a maior diferença entre coordenadas $x,y$ dos
+seis eventos mistos foi $1{,}45\times10^{-5}$ m. A maior diferença em $v_x^+$
+foi $4{,}75\times10^{-5}$ m/s, preservando a inversão após o quarto impacto.
+Duas malhas mostram baixa sensibilidade nessa comparação, mas não demonstram
+ordem de convergência, erro contra solução exata ou erro de quadratura da
+mancha, cuja grade permaneceu fixa.
+
+\subsection{Reversão em um único impacto}
+Com $\vet v^-=(0{,}15,0,-3)$ m/s e $\vet\omega^-=(0,-500,0)$ rad/s,
+o mesmo contato produz $v_x^+=-1{,}1247$ m/s em aproximadamente $0{,}442$ ms.
+É um contraexemplo à necessidade universal de vários quiques dentro do próprio
+modelo. Pela Equação~\ref{eq:impulso}, a escala de variação tangencial é
+$\mu_k(1+e)|v_z^-|\approx1{,}27$ m/s, superior ao avanço inicial de
+$0{,}15$ m/s. Não se afirma que esse estado tenha sido observado no vídeo
+ou produzido por uma raquete real.
+
+\section{Discussão e alcance do exercício}
+A etapa atual passa do golpe dirigido a um alvo para a interpretação de um
+efeito. Sua contribuição está em reproduzir o modelo e distinguir reversão,
+saturação e deriva, sem alegar novo método ou novidade tática. O relatório
+fornecido é uma fonte didática, não uma medição independente do notebook.
+
+O vídeo permite leitura de recuo aparente, mas não fornece neste estudo spin,
+velocidade métrica ou contagem segura de todos os quiques. Não resolvemos um
+problema inverso de identificação. Também não reconstruímos a raquete, a
+passagem sobre a rede ou a primeira sequência completa do saque. Os portais
+geométricos descritos no notebook não certificam, isoladamente, todas as regras
+esportivas ou eficácia competitiva.
+
+Quanto ao entregável da Seção 11, apresentamos link, observáveis projetados
+com incerteza, estados propostos e justificativa, código, gráfico comparativo
+e discussão das divergências. A parte quantitativa da comparação permanece
+limitada por edição temporal, perspectiva e oclusão. Para avançar, um trecho
+sem cortes deve ser calibrado pela mesa, seus impactos devem ser marcados e
+os parâmetros ajustados com uma medida de erro explícita. A otimização da
+raquete permanece fora do recorte opcional adotado.
+
+Outros limites são coeficientes agregados, Magnus constante, pressão uniforme,
+regularização do atrito e reinício do voo sem propagar posição e duração do
+contato. A pequena diferença entre duas malhas não implica pequeno erro físico.
+Revisar esses aspectos e testar a quadratura da mancha precede conclusões
+quantitativas sobre um saque real.
+
+\section{Conclusão}
+O modelo reproduz, em cenários controlados, reversão por backspin e deriva
+lateral quando se acrescenta spin tangencial. O contato não linear limita a
+resposta ao aumento da rotação. No caso misto, a inversão começa na saída do
+quarto impacto, e a bola permanece sobre a mesa nos seis eventos acompanhados.
+Outro ensaio demonstra reversão em um único impacto, delimitando a explicação
+baseada apenas na duração curta do contato.
+
+A referência em vídeo oferece comparação visual exploratória, sem identificação
+métrica do saque. Código, parâmetros e registros documentam o que foi realizado
+e permitem transformar a próxima etapa em comparação quantitativa, mantendo
+hipóteses simuladas separadas de medições do atleta.
+
+\begin{thebibliography}{9}
+\bibitem{notebook} MATERIAL DIDÁTICO DE MCD.
+\emph{A matemática do saque de efeito em tênis de mesa: quaternions, contato e o
+``saque fantasma''}. Notebook \arquivo{saques_artisticos_matematica(1).ipynb},
+44 células. Consultado em 3 dez. 2026.\
+Origem e autoria do código não confirmadas.
+\bibitem{bortolon} BORTOLON, Saulo.
+\emph{A matemática do saque de efeito em tênis de mesa: quaternions, contato
+não-linear e o mecanismo do ``saque fantasma''}. Relatório técnico,
+Centro Tecnológico, UFES, 3 dez. 2026. \arquivo{relatorio-2.pdf}, 7 p.
+\bibitem{ghost} MOHAMMED, Hameez; LAKHAN, Rajesh; COMISSIONG, Donna M. G.
+A Mathematical Model for the Table Tennis Ma Lin Ghost Serve.
+\emph{Proceedings of the World Congress on Engineering}, Londres, p. 36--41, 2019.
+\url{https://www.iaeng.org/publication/WCE2019/WCE2019_pp36-41.pdf}.
+Título e resumo conferidos em registro indexado; sem nova leitura integral.
+\bibitem{sveier} SVEIER, A.; SJØBERG, A. M.; EGELAND, O.
+Applied Runge--Kutta--Munthe-Kaas Integration for the Quaternion Kinematics.\par
+\emph{Journal of Guidance, Control, and Dynamics}, v. 42, n. 12,
+p. 2747--2754, 2019. \url{https://doi.org/10.2514/1.G004578}.
+Referência dos materiais da disciplina, sem nova verificação integral.
+\bibitem{hunt} HUNT, K. H.; CROSSLEY, F. R. E.
+Coefficient of Restitution Interpreted as Damping in Vibroimpact.
+\emph{Journal of Applied Mechanics}, v. 42, n. 2, p. 440--445, 1975.
+\url{https://doi.org/10.1115/1.3423596}. Registro e resumo consultados em 3 dez. 2026.
+\bibitem{video} PINGSUNDAY EMRATTHICH.
+\emph{Table Tennis Serve Tutorial: Ma Lin ``Ghost'' Serve}. YouTube.
+\url{https://www.youtube.com/watch?v=J7gJwbsXEFM}.
+Consulta e inspeção de quadros em 3 dez. 2026; trecho aproximado 27,1--27,8 s.
+\end{thebibliography}
+\end{document}

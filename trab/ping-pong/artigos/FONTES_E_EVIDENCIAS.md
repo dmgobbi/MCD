@@ -62,3 +62,11 @@ O registro está em [verificacao_redacao.json](verificacao_redacao.json).
 
 Não há declaração de novo método, superioridade estatística, autoria individual
 do simulador ou validação real. A redação permanece material para revisão pelo aluno.
+
+
+## Atualização de 03/12/2026 — saques artísticos
+
+A opção 4 tem [mapa próprio de evidências e escopo](opcao_04_saques_artisticos/ESCOLHAS_E_CAMINHO.md),
+baseado nos dois arquivos novos, observações de vídeo e reproduções específicas
+do contato não linear. As verificações e restrições do piloto de outubro acima
+não foram promovidas a validação desse novo modelo.

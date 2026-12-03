@@ -1,10 +1,15 @@
-# Três caminhos para o artigo de MCD
+# Artigos de MCD: piloto e saques artísticos
 
 Versões redigidas em **27/10/2026**, com os resultados locais do piloto de
 25/10/2026. Os três textos são artigos completos preliminares, com resumo,
 introdução, formulação/método, resultados, discussão, conclusão e referências.
 São **alternativas de um mesmo trabalho da disciplina**, usando evidências em
 comum, e não três pesquisas independentes.
+
+A opção 4, acrescentada em **03/12/2026**, é um estudo da etapa nova de saques
+artísticos. Usa o notebook e o PDF recém-fornecidos, além de novas reproduções
+locais e observações visuais de um vídeo; não reutiliza os números do piloto
+como se fossem resultados desse modelo de contato.
 
 ## Onde está cada versão
 
@@ -13,6 +18,7 @@ comum, e não três pesquisas independentes.
 | 1 — Precisão e esforço | [LaTeX](opcao_01_precisao_esforco/artigo.tex) · [PDF](opcao_01_precisao_esforco/artigo.pdf) | [Decisões e próximos passos](opcao_01_precisao_esforco/ESCOLHAS_E_CAMINHO.md) |
 | 2 — Métodos numéricos | [LaTeX](opcao_02_metodos_numericos/artigo.tex) · [PDF](opcao_02_metodos_numericos/artigo.pdf) | [Decisões e próximos passos](opcao_02_metodos_numericos/ESCOLHAS_E_CAMINHO.md) |
 | 3 — Verificação e consistência | [LaTeX](opcao_03_verificacao_consistencia/artigo.tex) · [PDF](opcao_03_verificacao_consistencia/artigo.pdf) | [Decisões e próximos passos](opcao_03_verificacao_consistencia/ESCOLHAS_E_CAMINHO.md) |
+| 4 — Saques artísticos | [LaTeX](opcao_04_saques_artisticos/artigo.tex) · [PDF](opcao_04_saques_artisticos/artigo.pdf) | [Escopo, evidências e reprodução](opcao_04_saques_artisticos/ESCOLHAS_E_CAMINHO.md) |
 
 ## Como escolher
 
@@ -77,12 +83,12 @@ bash compilar.sh
 
 São necessárias as dependências LaTeX do preâmbulo, incluindo português no
 Babel, Latin Modern, AMSMath, Booktabs, Graphicx, Microtype e Hyperref. O script
-executa duas passagens de `pdflatex` por opção. Cada PDF é produzido ao lado de
+executa duas passagens de `pdflatex` por opção, incluindo a opção 4. Cada PDF é produzido ao lado de
 seu `.tex`; auxiliares e logs são ignorados pelo Git. O artigo 1 usa a figura
 PDF existente em `../resultados/resumo_2026-10-25/piloto.pdf`.
 
 Editar o `.tex` da opção escolhida altera o texto; editar `preambulo.tex` ou
-`referencias.tex` afeta as três versões. Não editar o PDF como fonte.
+`referencias.tex` afeta as três versões do piloto; a opção 4 usa o preâmbulo comum e bibliografia própria. Não editar o PDF como fonte.
 
 ## Caminho até a entrega
 
@@ -95,3 +101,28 @@ Editar o `.tex` da opção escolhida altera o texto; editar `preambulo.tex` ou
 
 Os documentos de escolha detalham o que falta para cada enfoque. Nenhuma etapa
 futura foi promovida a resultado experimental nos manuscritos.
+
+
+## Etapa nova: opção 4 — Saques artísticos
+
+O [artigo 4](opcao_04_saques_artisticos/artigo.pdf), com 7 páginas, segue a
+Seção 11 de `saques_artisticos_matematica(1).ipynb`: vídeo selecionado,
+observáveis aproximados, estado proposto, simulação e discussão das divergências.
+A comparação com o vídeo é visual, sem ajuste métrico nem contagem segura de
+todos os quiques. Os parâmetros não são medições do atleta.
+
+Inclui três cenários controlados, comparação de contato linear/não linear,
+refinamento numérico e um contraexemplo à necessidade universal de vários
+quiques para reverter. As fontes anteriores e os artigos 1–3 foram preservados.
+
+A partir da pasta MCD, reproduza os cálculos e gráficos com:
+
+```bash
+.venv/bin/python trab/ping-pong/artigos/opcao_04_saques_artisticos/reproduzir.py
+```
+
+As dependências usadas são NumPy e Matplotlib, já listadas no ambiente MCD.
+Dados e manifesto ficam em `opcao_04_saques_artisticos/resultados/`. As observações
+manuais do vídeo, seu link e os limites de leitura estão nos arquivos
+`observacoes_video.csv` e `video_referencia.json`. O vídeo não foi incluído no
+repositório; os gráficos do artigo foram produzidos para este estudo.

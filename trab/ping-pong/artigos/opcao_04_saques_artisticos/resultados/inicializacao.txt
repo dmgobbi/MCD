@@ -1,0 +1,6 @@
+rotacao de (1,0,0) por 90 graus em z: [0. 1. 0.]
+erro RKMK4 vs solucao exata (rotacao a omega constante): 3.554447978966673e-16
+apos 0.60s: posicao=[1.616 0.    0.356]  velocidade=[ 2.28   0.    -3.878]
+mapa linear -- quique com topspin: [-0.76  0.    1.86] [ 0. 88.  0.]
+Mesa calibrada: cN=0.0376 -> e_normal=0.9300  (alvo 0.93)
+Raquete calibrada: cN=0.0528 -> e_normal=0.8500  (alvo 0.85)

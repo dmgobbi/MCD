@@ -1,0 +1,21 @@
+{
+  "url": "https://www.youtube.com/watch?v=J7gJwbsXEFM",
+  "titulo": "Table Tennis Serve Tutorial: Ma Lin \"Ghost\" Serve",
+  "canal": "table tennis \"PingSunday EmRatThich\"",
+  "duracao_s": 665,
+  "data_consulta": "2026-12-03",
+  "formato_inspecionado": "134: mp4 640x360; 25 fps",
+  "trecho_s": [
+    27.1,
+    27.8
+  ],
+  "amostragem": "10 quadros por segundo; instantes aproximados, tolerância temporal conservadora 0.1 s",
+  "metodo": "Leitura manual do centro da mancha da bola em quadros ampliados; origem no canto superior esquerdo. Incerteza visual estimada ±8 px, não intervalo estatístico.",
+  "video_sha256": "2487d10d2103ef1530cf5448450e302152c70695a19f832fadae51b8bea793dc",
+  "limites": [
+    "Vídeo editado, sem fator de câmera lenta confirmado; tempo de reprodução não é tempo físico validado.",
+    "Sem homografia ou reconstrução 3D; deslocamento em u não equivale a vx físico.",
+    "Contato e número total de quiques não identificados com confiança neste trecho; legendas e enquadramento limitam a leitura."
+  ],
+  "arquivo_video_incluido": false
+}

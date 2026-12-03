@@ -1,0 +1,33 @@
+{
+  "n_quiques": 6,
+  "calibracao": {
+    "cN_mesa": 0.0376129150390625,
+    "e_mesa": 0.9300030767480654,
+    "cN_raquete": 0.05279541015625,
+    "e_raquete": 0.8500157078270949
+  },
+  "expoente_duracao": -0.12270796314649751,
+  "expoente_elastico": -0.13043478260869568,
+  "reversao_um_quique": {
+    "vx_antes": 0.15,
+    "vx_depois": -1.124701406038629,
+    "duracao_s": 0.000441999999999999
+  },
+  "refinamento": {
+    "dt_voo_base": 0.0004,
+    "dt_voo_fino": 0.0002,
+    "dt_contato_base": 2e-06,
+    "dt_contato_fino": 1e-06,
+    "max_diferenca_xy_m": 1.4485549218457017e-05,
+    "max_diferenca_vx_m_s": 4.753606940166577e-05
+  },
+  "observacao_video": {
+    "url": "https://www.youtube.com/watch?v=J7gJwbsXEFM",
+    "status": "inspeção visual dos quadros; anotações manuais em observacoes_video.csv; sem calibração métrica"
+  },
+  "limitacoes": [
+    "Estado inicial proposto, não estimado metricamente de vídeo.",
+    "Reprodução do wrapper original: posição/tempo de contato não propagados ao voo seguinte.",
+    "Seis eventos após chegada pré-impacto na metade adversária; não há golpe de raquete nem teste de legalidade."
+  ]
+}
