@@ -1,0 +1,12 @@
+# External links (Matemática para Ciência de Dados)
+- https://github.com/google-deepmind/competitive_robot_table_tennis (assignments 1, post 27 ago.)
+- https://github.com/saulobortolon/Quaternios-Kalman-CC (26 nov.)
+- https://drive.google.com/drive/folders/1dtp9t1VQoMD-0hpIQoRVyFf0MT8C0M0f (notebooks folder, 26 nov.)
+- https://drive.google.com/drive/folders/1I7_g_bECuAIhnXGX5Li9pic-ceiMNKAX (notebooks da aula, 29 set.) — folder NOT downloaded
+- https://docs.google.com/presentation/d/1MKfLhGwQjp0WOYo5hP8q5rKhWUQzwY4v/edit (Comp&Soc slides, 3 nov.) — exported to PDF
+- https://colab.research.google.com/drive/1dupn0Fxja6Jr8O4FxgAxAdGAjD-Rbugx (8 out.)
+- https://colab.research.google.com/drive/13Owv2La5odWcdVnn92tEVEhuUwb8MmFq (Derivadas_MML, 13 ago.)
+- https://colab.research.google.com/drive/15zl3JCRbEIQdFD-dPj0XOWrvxiSkk7hG (Programa Matematica Computacao, 11 ago.)
+- https://mml-book.github.io/book/mml-book.pdf ; https://en.wikipedia.org/wiki/Total_least_squares ; https://youtu.be/vSczTbgc8Rc?si=EM93jq4sbqPY41Y6 ; https://arxiv.org/abs/2201.00145 (3 set.)
+- Drive files linked in posts (all downloaded as ipynb): see POSTS.md
+- Class Drive folder: https://drive.google.com/drive/folders/1Y7gLVehLj_ed9pUUXj0zLNDcASXczs4EOWv30TEyzAg2uQ3Rg6pBmkYdStydm2d605PYTy-D

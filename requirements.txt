@@ -1,8 +1,10 @@
 # Ambiente dos notebooks de MCD
 ipykernel
+ipywidgets
 matplotlib
 mediapy
 mujoco
+nbconvert
 networkx
 numpy
 pandas

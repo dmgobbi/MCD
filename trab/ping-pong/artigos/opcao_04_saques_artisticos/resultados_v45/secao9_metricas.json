@@ -1,0 +1,80 @@
+[
+  {
+    "saque": "Topspin",
+    "spin_inicial_rad_s": [
+      0.0,
+      300.0,
+      0.0
+    ],
+    "quiques_x_m": [
+      1.0218033235344979,
+      2.3639557836356113
+    ],
+    "quiques_y_m": [
+      0.0,
+      3.519873802693539e-21
+    ],
+    "quique_final_e_chegada_sem_impacto": true,
+    "altura_max_m": 0.2867035024761603,
+    "folga_rede_base_cm": 0.7526382882165616,
+    "y_final_m": 3.519873802693539e-21,
+    "duracao_s": 0.7066733191839298,
+    "spin_apos_ultimo_quique_rad_s": [
+      -1.1709821877232214e-35,
+      225.21977828654448,
+      1.1832107899970639e-17
+    ]
+  },
+  {
+    "saque": "Backspin (corte)",
+    "spin_inicial_rad_s": [
+      0.0,
+      -300.0,
+      0.0
+    ],
+    "quiques_x_m": [
+      1.1526665539036227,
+      1.8728230718582528
+    ],
+    "quiques_y_m": [
+      0.0,
+      1.7840444709170383e-21
+    ],
+    "quique_final_e_chegada_sem_impacto": true,
+    "altura_max_m": 0.29498597318891934,
+    "folga_rede_base_cm": 2.3751107389423405,
+    "y_final_m": 1.7840444709170383e-21,
+    "duracao_s": 0.7796402982464883,
+    "spin_apos_ultimo_quique_rad_s": [
+      3.056234714888784e-36,
+      -231.09244044302505,
+      1.0357766642596291e-17
+    ]
+  },
+  {
+    "saque": "Sidespin (lateral)",
+    "spin_inicial_rad_s": [
+      400.0,
+      0.0,
+      0.0
+    ],
+    "quiques_x_m": [
+      1.08203800343556,
+      1.9907221384661635
+    ],
+    "quiques_y_m": [
+      0.004428142802779221,
+      -0.3239803995730605
+    ],
+    "quique_final_e_chegada_sem_impacto": true,
+    "altura_max_m": 0.29042159130638995,
+    "folga_rede_base_cm": 2.6837073459851175,
+    "y_final_m": -0.3239803995730605,
+    "duracao_s": 0.7347871368205022,
+    "spin_apos_ultimo_quique_rad_s": [
+      331.7703053655944,
+      22.527504266188107,
+      1.5457164895938346e-17
+    ]
+  }
+]

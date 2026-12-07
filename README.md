@@ -74,12 +74,29 @@ Para executar as seções JAX/Optax:
 
 ### Trabalho de tênis de mesa
 
+Notebooks do prof. Saulo Bortolon (cópias sem alteração do código):
+
 - [01 — Quique com topspin](trab/ping-pong/01_quique_topspin.ipynb)
 - [02 — Quique para um alvo](trab/ping-pong/02_quique_alvo.ipynb)
 - [03 — Alvo e tolerâncias no trajeto](trab/ping-pong/03_quique_alvo_trajeto.ipynb)
 
-O [exemplo externo de MuJoCo](trab/competitive_robot_table_tennis/ball_states_viz.ipynb)
-foi mantido no repositório de origem, com o nome e os arquivos originais.
+Entregas do grupo (detalhes em [trab/ping-pong/README.md](trab/ping-pong/README.md)):
+
+- [04 — Raquete a ~45° escovando a bola até o alvo](trab/ping-pong/04_quique_alvo_45graus.ipynb) (atividade 2)
+- [05 — Contato corrigido e integração com MuJoCo e os estados de bola da DeepMind](trab/ping-pong/05_topspin_corrigido_mujoco.ipynb) (atividade 1),
+  com os dados em [`trab/ping-pong/dados_deepmind/`](trab/ping-pong/dados_deepmind/README.md)
+- [Saques artísticos: artigo 4, saques replicados e saques novos](trab/ping-pong/artigos/opcao_04_saques_artisticos/SAQUES_REPLICADOS.md) (último trabalho)
+
+O notebook de exemplo `ball_states_viz.ipynb` da DeepMind não é copiado para
+cá (a pasta `trab/competitive_robot_table_tennis/` está no `.gitignore`); o
+modelo MJCF e os estados de bola usados estão no notebook 05 e em
+`dados_deepmind/`, com fonte e licença.
+
+### Materiais do Classroom
+
+[`materiais_classroom/`](materiais_classroom/README.md) guarda os arquivos
+publicados pelo professor no Google Classroom da disciplina (notebooks, PDFs,
+slides, enunciados e avisos), exceto os vídeos MP4.
 
 ## Revisão e validação
 

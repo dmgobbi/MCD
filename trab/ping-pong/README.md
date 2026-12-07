@@ -1,13 +1,25 @@
 # Experimentos de tênis de mesa — MCD
 
-Objetivo: preparar um artigo **da disciplina**, com simulação reproduzível,
-análise numérica e limites explícitos. Protocolo inicial em 25/10/2026;
-formato, tamanho, prazo e regras de assistência da disciplina ainda não informados.
+Simulações e artigos do trabalho de tênis de mesa. Os notebooks 01–03 e os
+notebooks de saques são do prof. Saulo Bortolon (publicados no Google
+Classroom da disciplina); as entregas do grupo estão listadas abaixo. O
+Classroom não define formato, prazo ou rubrica para essas atividades
+(enunciados em [`../../materiais_classroom/ASSIGNMENTS.md`](../../materiais_classroom/ASSIGNMENTS.md)
+e [`POSTS.md`](../../materiais_classroom/POSTS.md)).
 
-## Artigos alternativos
+## Entregas por atividade
 
-Foram redigidas em 27/10/2026 três versões completas preliminares, com LaTeX,
-PDF e decisões/caminho próprios: [consultar os três artigos](artigos/README.md).
+| Atividade (Classroom) | Pedido do professor | Onde está |
+| --- | --- | --- |
+| 1 — *Primeiro Notebook: rebatendo a bola* (`quique_topspin`) | Estudar o notebook e os artigos, apontar erros/referências melhores e integrar com `competitive_robot_table_tennis` usando MuJoCo | [05_topspin_corrigido_mujoco.ipynb](05_topspin_corrigido_mujoco.ipynb): mapa de contato corrigido (casca esférica, Coulomb), comparação com v1/v2, resíduo de 1/3 do Craig, *screw-spin*, referências, 2 704 saques e 500 ralis da DeepMind simulados no MuJoCo e no modelo numpy, ajuste de coeficientes e golpe com bola do conjunto de dados; dados em [dados_deepmind/](dados_deepmind/README.md). Auditoria original abaixo |
+| 2 — *Segundo Notebook: atingindo um alvo na mesa* (`quique_alvo`) | Raquete ~45°, subindo e avançando, escovando a bola; ~100 rad/s como alvo | [04_quique_alvo_45graus.ipynb](04_quique_alvo_45graus.ipynb): face a 40–50°, otimização com limites, alvo atingido a 40,4° com 473 rad/s; fronteira spin × erro mostra que 100 rad/s com face ~45° não passa a rede para esta bola de chegada |
+| Último trabalho — saques artísticos (post de 03/12) e saque Craig (05/12) | Copiar e alterar o notebook de saques e informar quais saques foram replicados; gerar saques interessantes com o notebook Craig | [artigos/opcao_04_saques_artisticos/SAQUES_REPLICADOS.md](artigos/opcao_04_saques_artisticos/SAQUES_REPLICADOS.md) (lista e mensagem para o professor), artigo 4, `reproduzir_v45.py`, `secao11_comparacao_video.ipynb`, `reproduzir_saques_novos.py` e `saques_novos/` |
+
+## Artigos
+
+Três versões preliminares sobre o piloto (27/10/2026) e o artigo 4, sobre
+saques com backspin (03/12/2026, revisado em 07/12/2026), com LaTeX, PDF e
+decisões/caminho próprios: [consultar os artigos](artigos/README.md).
 Os enfoques são precisão e esforço de busca, aplicação de métodos numéricos
 e verificação/consistência do simulador. As versões usam o piloto existente e
 mantêm explícita a revisão pendente do contato.
@@ -35,8 +47,9 @@ foi demonstrada. Otimização de golpes e tolerância a erros já aparecem na li
 
 As trilhas de derivadas e otimização de `../../notebooks` ajudam na discussão de
 integração e métodos numéricos. HMM e decomposições não são necessários para este
-recorte. O repositório externo `../competitive_robot_table_tennis` é independente;
-seus resultados não são evidência de validação dos nossos notebooks.
+recorte. Os estados de bola da DeepMind (`competitive_robot_table_tennis`) são
+usados no notebook 05; o modelo MuJoCo deles não é evidência experimental de
+validação dos nossos notebooks.
 
 ## Auditoria antes de escrever conclusões
 
@@ -86,7 +99,7 @@ não representam validação experimental da bola/raquete.
 
 ## Executar o piloto
 
-Na raiz `periodo-8/MCD`, use o ambiente já documentado no README principal:
+Na raiz do repositório, use o ambiente já documentado no README principal:
 
 ```bash
 .venv/bin/python trab/ping-pong/experimentos.py \
@@ -230,7 +243,7 @@ Não escrever resumo com alegação de superioridade usando apenas este piloto.
 
 Consulta em 25/10/2026. Não é revisão sistemática nem auditoria de todas as
 referências dos notebooks. Os títulos/autores abaixo não atribuem autoria dos
-notebooks ao aluno; essa origem ainda precisa ser confirmada para o artigo.
+notebooks ao grupo: os notebooks são do prof. Saulo Bortolon.
 
 | Fonte primária | Evidência e status | Limite |
 | --- | --- | --- |
@@ -240,4 +253,4 @@ notebooks ao aluno; essa origem ainda precisa ser confirmada para o artigo.
 | [Wang et al., DOI 10.1177/02783649251396979](https://doi.org/10.1177/02783649251396979) | `source-claim`: o resumo do editor aborda geração de movimento com tolerância a erros; publicação online em 18/12/2025 | Resumo consultado; não reproduzido. Tolerância a erro perceptual não equivale aos nossos portais geométricos |
 
 Próxima revisão: conferir convenções do mapa de contato com a fonte completa e
-confirmar com o professor o escopo, a origem do material e o formato do artigo.
+confirmar com o professor o escopo e o formato do artigo.

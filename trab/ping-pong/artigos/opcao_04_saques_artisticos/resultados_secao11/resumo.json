@@ -1,0 +1,176 @@
+{
+  "observacoes": {
+    "n_instantes": 4,
+    "n_coordenadas": 8,
+    "incerteza_px": 8.0
+  },
+  "cinematica_u": {
+    "linhas": [
+      {
+        "modelo de u(t)": "velocidade constante",
+        "parâmetros": 2,
+        "graus de liberdade": 2,
+        "chi2": 6.18,
+        "RMS (px)": 9.94
+      },
+      {
+        "modelo de u(t)": "aceleração constante",
+        "parâmetros": 3,
+        "graus de liberdade": 1,
+        "chi2": 0.01,
+        "RMS (px)": 0.35
+      }
+    ],
+    "p_valor_velocidade_constante": 0.045501954404621583,
+    "instante_maximo_u_s": 27.218161739721374,
+    "desvio_instante_maximo_s": 0.10516604720520037
+  },
+  "estados_notebook": [
+    {
+      "estado": "sem spin",
+      "hipótese de câmera": "avanço = +u",
+      "kappa": 0.1,
+      "tau (s)": 0.05,
+      "escala (px/m)": 0.0,
+      "chi2": 49.14,
+      "gl": 3,
+      "RMS (px)": 19.83
+    },
+    {
+      "estado": "sem spin",
+      "hipótese de câmera": "avanço = −u",
+      "kappa": 0.05,
+      "tau (s)": 0.369,
+      "escala (px/m)": 1868.2,
+      "chi2": 11.46,
+      "gl": 3,
+      "RMS (px)": 9.57
+    },
+    {
+      "estado": "backspin (notebook)",
+      "hipótese de câmera": "avanço = +u",
+      "kappa": 0.553,
+      "tau (s)": 0.514,
+      "escala (px/m)": 809.1,
+      "chi2": 6.55,
+      "gl": 3,
+      "RMS (px)": 7.24
+    },
+    {
+      "estado": "backspin (notebook)",
+      "hipótese de câmera": "avanço = −u",
+      "kappa": 0.05,
+      "tau (s)": 0.187,
+      "escala (px/m)": 1666.5,
+      "chi2": 14.04,
+      "gl": 3,
+      "RMS (px)": 10.6
+    },
+    {
+      "estado": "misto (notebook)",
+      "hipótese de câmera": "avanço = +u",
+      "kappa": 0.985,
+      "tau (s)": 0.551,
+      "escala (px/m)": 182.1,
+      "chi2": 10.25,
+      "gl": 3,
+      "RMS (px)": 9.06
+    },
+    {
+      "estado": "misto (notebook)",
+      "hipótese de câmera": "avanço = −u",
+      "kappa": 0.05,
+      "tau (s)": 0.186,
+      "escala (px/m)": 1637.5,
+      "chi2": 13.87,
+      "gl": 3,
+      "RMS (px)": 10.53
+    }
+  ],
+  "ajuste_completo": {
+    "vx0_m_s": 0.9591563855601283,
+    "wy_rad_s": -899.9999999999997,
+    "kappa": 0.3186508020450029,
+    "tau_s": 0.3109529525291477,
+    "u0_px": 304.2656677765143,
+    "v0_px": 295.5446654472087,
+    "escala_px_m": 1448.6581860227207,
+    "chi2": 0.27989721070322854,
+    "graus_liberdade": 1,
+    "rms_px": 1.4963882135414688,
+    "residuos_u_px": [
+      -1.6973428925061853,
+      1.567918500868359,
+      1.3396425693608194,
+      -1.2102181777234478
+    ],
+    "residuos_v_px": [
+      2.612527659993418,
+      -0.5023582623130665,
+      -1.1283577230908008,
+      -0.981811674589693
+    ],
+    "valores_singulares": [
+      18.383499177678743,
+      8.941439486273458,
+      3.247826819250485,
+      0.042757773537000096
+    ],
+    "desvios_linearizados": [
+      0.07121008485794438,
+      2338.133587531439,
+      0.043192592363715594,
+      0.04410517351378322
+    ]
+  },
+  "perfil_wy": [
+    {
+      "wy fixo (rad/s)": -900.0,
+      "vx0 (m/s)": 0.959,
+      "kappa": 0.318,
+      "tau (s)": 0.311,
+      "chi2": 0.28
+    },
+    {
+      "wy fixo (rad/s)": -700.0,
+      "vx0 (m/s)": 0.954,
+      "kappa": 0.321,
+      "tau (s)": 0.307,
+      "chi2": 0.325
+    },
+    {
+      "wy fixo (rad/s)": -480.0,
+      "vx0 (m/s)": 0.949,
+      "kappa": 0.325,
+      "tau (s)": 0.304,
+      "chi2": 0.382
+    },
+    {
+      "wy fixo (rad/s)": -300.0,
+      "vx0 (m/s)": 0.944,
+      "kappa": 0.327,
+      "tau (s)": 0.301,
+      "chi2": 0.435
+    },
+    {
+      "wy fixo (rad/s)": -150.0,
+      "vx0 (m/s)": 0.94,
+      "kappa": 0.329,
+      "tau (s)": 0.298,
+      "chi2": 0.484
+    },
+    {
+      "wy fixo (rad/s)": 0.0,
+      "vx0 (m/s)": 1.0,
+      "kappa": 0.1,
+      "tau (s)": 0.05,
+      "chi2": 49.141
+    }
+  ],
+  "hipoteses": [
+    "câmera lateral ortográfica com pixels quadrados",
+    "tempo físico afim no tempo do vídeo",
+    "estado pré-impacto em x = 1,49 m, vz = -1 m/s, sem spin lateral no ajuste completo",
+    "incerteza de 8 px tratada como desvio-padrão; incerteza temporal ignorada"
+  ]
+}

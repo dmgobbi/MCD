@@ -40,6 +40,20 @@ def observables(sim):
     return np.array([sim['q1_cm'], sim['folga_cm'], sim['q2_cm'], sim['q2'][1]*100])
 
 
+def spin_trajetoria(v, w):
+    """Decompõe o spin no referencial horizontal da trajetória.
+
+    h = direção horizontal da velocidade; e_lat = z × h (à esquerda do voo).
+    Topspin para avanço em +h é ω·e_lat > 0; logo backspin = -ω·e_lat.
+    Spin vertical = ω_z; componente axial (giro em torno do voo) = ω·h.
+    """
+    h = np.array([v[0], v[1], 0.]); h /= np.linalg.norm(h)
+    e_lat = np.cross([0., 0., 1.], h)
+    return {'backspin_trajetoria_rot_s': float(-np.dot(w, e_lat)/(2*np.pi)),
+            'spin_axial_trajetoria_rot_s': float(np.dot(w, h)/(2*np.pi)),
+            'direcao_horizontal_graus': float(np.degrees(np.arctan2(h[1], h[0])))}
+
+
 def summary(s, sim):
     return {
         'parametros': asdict(s), 'alvos_atingidos_cm': observables(sim).tolist(),
@@ -53,6 +67,7 @@ def summary(s, sim):
         't_quique1_s': float(sim['tb1']), 't_quique2_s': float(sim['tb2']),
         'geometricamente_valido': bool(sim['valido']),
         'folga_base_rede_cm': float(sim['folga_cm']),
+        **spin_trajetoria(sim['v_bola'], sim['w_bola']),
     }
 
 
@@ -88,7 +103,10 @@ for elev in [25., 30., 35.]:
                  'vertical_rot_s': stats['spin_vertical_rot_s'],
                  'q1_cm': sim['q1_cm'], 'folga_cm': sim['folga_cm'],
                  'q2_cm': sim['q2_cm'], 'y2_cm': sim['q2'][1]*100,
-                 'custo_2ms': float(cost), 'max_delta_refinamento_cm': stats['max_delta_refinamento_cm']})
+                 'custo_2ms': float(cost), 'max_delta_refinamento_cm': stats['max_delta_refinamento_cm'],
+                 'backspin_trajetoria_rot_s': stats['backspin_trajetoria_rot_s'],
+                 'spin_axial_trajetoria_rot_s': stats['spin_axial_trajetoria_rot_s'],
+                 'direcao_horizontal_graus': stats['direcao_horizontal_graus']})
     np.savez_compressed(OUT/f'trajetoria_{int(elev)}graus.npz', t=sim['t'], p=sim['P'], w=sim['W'])
 # Repete o teste do solver começando do gesto alterado do notebook.
 bad = Saque(v_raq=14., desc=15., desvio=40., z_golpe=.09)
@@ -98,6 +116,44 @@ recovered_stats = summary(recovered, simular(recovered))
 with np.errstate(divide='ignore', invalid='ignore'):
     pole_basis = ns['base_local'](np.array([0., 0., -1.]))
 expected = np.array([target['q1_cm'], target['folga_cm'], target['q2_cm'], target['y2_cm']])
+
+# Sensibilidade ao coeficiente angular do mapa: k_ω = k_v (arquivo) versus
+# k_ω = 1,5·k_v, que zera o resíduo de impulso de casca esférica com contato
+# pontual. O notebook não é alterado: só o namespace desta execução.
+original_maps = {'RAQUETE': ns['RAQUETE'], 'MESA': ns['MESA']}
+variants = {
+    'arquivo_kw_igual_kv': {},
+    'raquete_kw_1_5kv': {'RAQUETE': (0.85, 0.60, 0.90)},
+    'raquete_e_mesa_kw_1_5kv': {'RAQUETE': (0.85, 0.60, 0.90), 'MESA': (0.93, 0.32, 0.48)},
+}
+sens_rows, same_gesture = [], {}
+for label, change in variants.items():
+    for key, coef in change.items():
+        ns[key] = ns['modelo_colisao'](*coef)
+    try:
+        fixed = simular(default, dt=1e-3)
+        same_gesture[label] = {'alvos_atingidos_cm': observables(fixed).tolist() if fixed['ok'] else None,
+                               'valido': bool(fixed.get('valido', False)),
+                               'residuo_relativo_impulso': contact_check(fixed)['residuo_relativo_norma'],
+                               'backspin_rot_s': float(-fixed['w_bola'][1]/(2*np.pi)),
+                               **spin_trajetoria(fixed['v_bola'], fixed['w_bola'])}
+        for elev in [25., 30., 35.]:
+            sol, cost = resolver(replace(Saque(), elev=elev))
+            sim = simular(sol, dt=1e-3)
+            err = float(np.max(np.abs(observables(sim)-expected))) if sim['ok'] else float('nan')
+            sens_rows.append({'variante': label, 'elev_graus': elev, 'raquete_m_s': sol.v_raq,
+                'bola_m_s': float(np.linalg.norm(sim['v_bola'])),
+                'backspin_rot_s': float(-sim['w_bola'][1]/(2*np.pi)),
+                'backspin_trajetoria_rot_s': spin_trajetoria(sim['v_bola'], sim['w_bola'])['backspin_trajetoria_rot_s'],
+                'vertical_rot_s': float(sim['w_bola'][2]/(2*np.pi)),
+                'custo_2ms': float(cost), 'max_erro_alvo_cm': err, 'valido': bool(sim.get('valido', False)),
+                'residuo_relativo_impulso': contact_check(sim)['residuo_relativo_norma']})
+    finally:
+        ns.update(original_maps)
+with (OUT/'sensibilidade_k_omega.csv').open('w') as f:
+    writer = csv.DictWriter(f, fieldnames=list(sens_rows[0]), lineterminator='\n')
+    writer.writeheader(); writer.writerows(sens_rows)
+
 result = {
     'data': '2026-12-07',
     'alvo_ordenado': ['q1_cm', 'folga_cm', 'q2_cm', 'y2_cm'], 'alvos_cm': expected.tolist(),
@@ -106,6 +162,9 @@ result = {
     'max_erro_alvo_cm_na_malha_1ms': float(max(np.max(np.abs(np.array(c['alvos_atingidos_cm'])-expected)) for c in cases)),
     'consistencia_impulso_raquete': contact_check(default_sim),
     'base_no_polo_finita': bool(np.isfinite(pole_basis).all()),
+    'convencao_spin_trajetoria': 'h = direção horizontal de v; e_lat = z × h; backspin = -ω·e_lat; axial = ω·h',
+    'sensibilidade_k_omega': {'variantes': {k: {kk: list(vv) for kk, vv in v.items()} for k, v in variants.items()},
+                              'mesmo_gesto_padrao': same_gesture, 'reotimizado': sens_rows},
     'coeficientes': {'CD': ns['CD'], 'CL': ns['CL'], 'mesa': [0.93,.32,.32], 'raquete': [.85,.60,.60]},
     'limites': ['Alvos prescritos, não medidos de um saque de Craig Bryant.',
                'Mapa linear, distinto da EDO não linear dos ensaios anteriores.',

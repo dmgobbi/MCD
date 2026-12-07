@@ -1,0 +1,258 @@
+{
+  "data": "2026-12-07",
+  "modelo": "saque_craig_interativo.ipynb",
+  "notebook_sha256": "7b40bc85a7a25e95af6faef4d5d5b04047becd0ce8a6e34424832603d074128d",
+  "script_sha256": "e82c883b585612e05a7835ffa4e26a02af754fd5d2d6862781cd39e630b085e2",
+  "celulas_base_zero": [
+    2,
+    4,
+    6,
+    10,
+    12
+  ],
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "convencao_spin_trajetoria": "h = direção horizontal de v; e_lat = z × h; backspin = -ω·e_lat; axial = ω·h",
+  "fantasma_busca": {
+    "metodo": "scipy.optimize.differential_evolution",
+    "semente": 1,
+    "maxiter": 50,
+    "popsize": 15,
+    "limites": [
+      [
+        10,
+        85
+      ],
+      [
+        1,
+        40
+      ],
+      [
+        -10,
+        60
+      ],
+      [
+        -30,
+        30
+      ],
+      [
+        0.03,
+        0.3
+      ]
+    ],
+    "x": [
+      84.99472898784299,
+      5.135550394240605,
+      5.275678366801966,
+      25.93579618226324,
+      0.20810587176243717
+    ],
+    "refeita": false
+  },
+  "saques": [
+    {
+      "nome": "curto_dois_quiques",
+      "descricao": "Saque curto com backspin: 2º quique 37 cm após a rede e 3º contato ainda na mesa adversária.",
+      "parametros": {
+        "d_atras": 0.1,
+        "y_golpe": 0.0,
+        "z_golpe": 0.12308195502943882,
+        "apice": 0.6,
+        "y_ini": -0.1,
+        "elev": 45.0,
+        "azim": 0.0,
+        "v_raq": 10.872381425162862,
+        "desc": 38.34519957438195,
+        "desvio": 1.6671220042706776
+      },
+      "alvo_cm": {
+        "q1_cm": 25.0,
+        "folga_cm": 4.0,
+        "q2_cm": 100.0,
+        "y2_cm": 0.0
+      },
+      "custo_2ms": 8.204306053248015e-27,
+      "valido_criterio_notebook": true,
+      "q1_cm_da_borda_proximal": 25.0000294869108,
+      "folga_rede_cm": 4.00020124007035,
+      "q2_cm_da_borda_distal": 99.99972736908117,
+      "q2_m": [
+        0.3700027263091884,
+        1.0624209210942961e-08,
+        0.02000104941967808
+      ],
+      "q1_m": [
+        -1.119999705130892,
+        -0.0037307285776474208,
+        0.020000088411673302
+      ],
+      "raquete_m_s": 10.872381425162862,
+      "bola_m_s": 8.442163989476093,
+      "spin_mesa_rot_s": [
+        -1.3477920469887845,
+        -41.22405216134904,
+        1.3477920469887845
+      ],
+      "backspin_eixo_y_rot_s": 41.22405216134904,
+      "backspin_trajetoria_rot_s": 41.236260341538944,
+      "spin_axial_trajetoria_rot_s": -0.8999183565053457,
+      "spin_vertical_rot_s": 1.3477920469887845,
+      "curvatura_lateral_q1_q2_cm": -0.09852127849347256,
+      "altura_max_apos_q1_m": 0.2696446355788745,
+      "altura_max_apos_q2_m": 0.20913010621468028,
+      "vx_antes_q2_m_s": 2.9561015160666475,
+      "vx_apos_q2_m_s": 1.6808575306256432,
+      "t_q1_s": 0.04395833369204947,
+      "t_q2_s": 0.5003828740930966,
+      "q3_m": [
+        0.9979661520855637,
+        0.01591145476346922,
+        0.020000798060170744
+      ],
+      "t_q3_s": 0.8926053113642829,
+      "q3_na_mesa": true,
+      "q3_lado": "adversario",
+      "max_delta_refinamento_05ms": 0.00013672284295296322
+    },
+    {
+      "nome": "lateral_canto",
+      "descricao": "Saque longo com contato lateral (azimute 60°) e 2º quique no canto aberto, a 11 cm da lateral.",
+      "parametros": {
+        "d_atras": 0.1,
+        "y_golpe": 0.5,
+        "z_golpe": 0.08904272314468413,
+        "apice": 0.6,
+        "y_ini": 0.1,
+        "elev": 20.0,
+        "azim": 60.0,
+        "v_raq": 22.639487781882302,
+        "desc": 3.687140669694757,
+        "desvio": 32.39099000446723
+      },
+      "alvo_cm": {
+        "q1_cm": 20.0,
+        "folga_cm": 8.0,
+        "q2_cm": 15.0,
+        "y2_cm": -65.0
+      },
+      "custo_2ms": 2.5407632035358348e-26,
+      "valido_criterio_notebook": true,
+      "q1_cm_da_borda_proximal": 20.000074822191106,
+      "folga_rede_cm": 8.000161103028125,
+      "q2_cm_da_borda_distal": 14.99954165890034,
+      "q2_m": [
+        1.2200045834109967,
+        -0.6500009232634274,
+        0.020001050982960466
+      ],
+      "q1_m": [
+        -1.169999251778089,
+        0.2917594428750118,
+        0.020000128608209464
+      ],
+      "raquete_m_s": 22.639487781882302,
+      "bola_m_s": 13.711153953657755,
+      "spin_mesa_rot_s": [
+        -27.37872856932125,
+        -27.318403304250285,
+        102.61222490423356
+      ],
+      "backspin_eixo_y_rot_s": 27.318403304250285,
+      "backspin_trajetoria_rot_s": 38.13390424938097,
+      "spin_axial_trajetoria_rot_s": -6.45718854187211,
+      "spin_vertical_rot_s": 102.61222490423356,
+      "curvatura_lateral_q1_q2_cm": -12.098473304932398,
+      "altura_max_apos_q1_m": 0.25288068767441996,
+      "altura_max_apos_q2_m": 0.18678665381888282,
+      "vx_antes_q2_m_s": 5.029534559301323,
+      "vx_apos_q2_m_s": 3.7644637084454446,
+      "t_q1_s": 0.027727193804822425,
+      "t_q2_s": 0.45413850515332127,
+      "q3_m": [
+        2.473447848291442,
+        -0.655516503628271,
+        0.02000111927626327
+      ],
+      "t_q3_s": 0.812751307660239,
+      "q3_na_mesa": false,
+      "q3_lado": "adversario",
+      "max_delta_refinamento_05ms": 0.00022994168498158274
+    },
+    {
+      "nome": "fantasma_retorno",
+      "descricao": "Tentativa de saque fantasma: a busca minimiza vx após o 2º quique; o melhor saque quase para (vx = +0,22 m/s), sem inverter.",
+      "parametros": {
+        "d_atras": 0.1,
+        "y_golpe": 0.0,
+        "z_golpe": 0.20810587176243717,
+        "apice": 0.6,
+        "y_ini": -0.1,
+        "elev": 84.99472898784299,
+        "azim": 0.0,
+        "v_raq": 5.135550394240605,
+        "desc": 5.275678366801966,
+        "desvio": 25.93579618226324
+      },
+      "alvo_cm": {
+        "objetivo": "minimizar vx após o 2º quique",
+        "z_golpe_max_m": 0.3,
+        "altura_max_apos_q1_m": 0.3
+      },
+      "custo_2ms": 0.22134750160798883,
+      "valido_criterio_notebook": true,
+      "q1_cm_da_borda_proximal": 126.56816616342287,
+      "folga_rede_cm": 6.268417963303666,
+      "q2_cm_da_borda_distal": 108.58797857496359,
+      "q2_m": [
+        0.2841202142503644,
+        -0.6777150886001883,
+        0.020001101360357567
+      ],
+      "q1_m": [
+        -0.10431833836577128,
+        -0.5677896571113277,
+        0.020000185802499182
+      ],
+      "raquete_m_s": 5.135550394240605,
+      "bola_m_s": 3.8470559956717088,
+      "spin_mesa_rot_s": [
+        -11.390187394386775,
+        -20.91550452069246,
+        0.9975681590958468
+      ],
+      "backspin_eixo_y_rot_s": 20.91550452069246,
+      "backspin_trajetoria_rot_s": 23.692010488398523,
+      "spin_axial_trajetoria_rot_s": -2.425559162743384,
+      "spin_vertical_rot_s": 0.9975681590958468,
+      "curvatura_lateral_q1_q2_cm": -0.034892239283198546,
+      "altura_max_apos_q1_m": 0.2977542669335316,
+      "altura_max_apos_q2_m": 0.24264326085111154,
+      "vx_antes_q2_m_s": 0.7888337848446189,
+      "vx_apos_q2_m_s": 0.22134662639507086,
+      "t_q1_s": 0.49904881232185405,
+      "t_q2_s": 0.9766248412374742,
+      "q3_m": [
+        0.37385625383755217,
+        -0.6549439858584305,
+        0.0200009290776321
+      ],
+      "t_q3_s": 1.4029035882303174,
+      "q3_na_mesa": true,
+      "q3_lado": "adversario",
+      "max_delta_refinamento_05ms": 4.239195523325634e-05
+    }
+  ],
+  "gifs_bytes": {
+    "curto_dois_quiques.gif": 1527359,
+    "fantasma_retorno.gif": 2048226,
+    "lateral_canto.gif": 1729106
+  },
+  "limites": [
+    "Mapa linear do notebook (k_ω = k_v), sem saturação de Coulomb; ver sensibilidade em resultados_craig.",
+    "Alvos escolhidos por nós, não medidos em vídeo; validade só pelo critério geométrico do notebook.",
+    "O 3º contato usa o mesmo mapa de mesa; não se verificam regras de lançamento ou visibilidade.",
+    "Fantasma: a busca por evolução diferencial não encontrou reversão (vx após o 2º quique > 0) com golpe até 30 cm e altura até 30 cm após o 1º quique."
+  ]
+}

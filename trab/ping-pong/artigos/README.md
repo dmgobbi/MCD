@@ -7,7 +7,7 @@ São **alternativas de um mesmo trabalho da disciplina**, usando evidências em
 comum, e não três pesquisas independentes.
 
 A opção 4, acrescentada em **03/12/2026** e revisada em **07/12/2026**,
-estuda reversão e ajuste do gesto de saques com backspin. Usa o notebook e o PDF recém-fornecidos, além de novas reproduções
+estuda reversão e ajuste do gesto de saques com backspin. Usa o notebook e o relatório do prof. Saulo Bortolon (Classroom, 03/12 e 05/12), além de novas reproduções
 locais e observações visuais de um vídeo; não reutiliza os números do piloto
 como se fossem resultados desse modelo de contato.
 
@@ -41,9 +41,9 @@ Isso é julgamento editorial, não uma exigência conhecida do professor.
 
 1. **Formato:** LaTeX em uma coluna, A4, 11 pt, com apresentação genérica. Não foi
    presumido modelo SBC, ABNT ou limite de páginas, pois não foram fornecidos.
-2. **Autoria:** consta apenas a identificação institucional da disciplina. Nomes,
-   turma, professor e origem dos notebooks devem ser preenchidos/conferidos pelo
-   aluno; acesso ao repositório não comprova autoria individual do simulador.
+2. **Autoria:** consta apenas a identificação institucional da disciplina. Os
+   notebooks do simulador são do prof. Saulo Bortolon; nomes e turma do grupo
+   devem ser preenchidos antes de uma entrega.
 3. **Idioma:** português, com resumo e palavras-chave. Abstract em inglês não foi
    incluído por não haver exigência informada; poderá ser acrescentado após a
    escolha do texto e revisão do resumo definitivo.
@@ -75,7 +75,7 @@ de organização não foi usado como substituto dos dados presentes.
 
 ## Compilar e conferir
 
-Na pasta `periodo-8/MCD/trab/ping-pong/artigos`:
+Na pasta `trab/ping-pong/artigos`:
 
 ```bash
 bash compilar.sh
