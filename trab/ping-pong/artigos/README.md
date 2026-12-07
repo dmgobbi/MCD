@@ -6,8 +6,8 @@ introdução, formulação/método, resultados, discussão, conclusão e referê
 São **alternativas de um mesmo trabalho da disciplina**, usando evidências em
 comum, e não três pesquisas independentes.
 
-A opção 4, acrescentada em **03/12/2026**, é um estudo da etapa nova de saques
-artísticos. Usa o notebook e o PDF recém-fornecidos, além de novas reproduções
+A opção 4, acrescentada em **03/12/2026** e revisada em **07/12/2026**,
+estuda reversão e ajuste do gesto de saques com backspin. Usa o notebook e o PDF recém-fornecidos, além de novas reproduções
 locais e observações visuais de um vídeo; não reutiliza os números do piloto
 como se fossem resultados desse modelo de contato.
 
@@ -105,7 +105,7 @@ futura foi promovida a resultado experimental nos manuscritos.
 
 ## Etapa nova: opção 4 — Saques artísticos
 
-O [artigo 4](opcao_04_saques_artisticos/artigo.pdf), com 7 páginas, segue a
+O [artigo 4](opcao_04_saques_artisticos/artigo.pdf), revisado com **9 páginas**, segue a
 Seção 11 de `saques_artisticos_matematica(1).ipynb`: vídeo selecionado,
 observáveis aproximados, estado proposto, simulação e discussão das divergências.
 A comparação com o vídeo é visual, sem ajuste métrico nem contagem segura de
@@ -113,16 +113,24 @@ todos os quiques. Os parâmetros não são medições do atleta.
 
 Inclui três cenários controlados, comparação de contato linear/não linear,
 refinamento numérico e um contraexemplo à necessidade universal de vários
-quiques para reverter. As fontes anteriores e os artigos 1–3 foram preservados.
+quiques para reverter. A revisão incorpora `saque_craig_interativo.ipynb`,
+com ajuste de quatro parâmetros do gesto para quatro alvos e comparação dos
+contatos a 25°, 30° e 35°. Esse modelo usa impacto linear: os resultados são
+mantidos separados da EDO não linear e da comparação visual com o vídeo.
+O texto documenta também a limitação de consistência de impulso do mapa linear.
+As fontes anteriores e os artigos 1–3 foram preservados.
 
 A partir da pasta MCD, reproduza os cálculos e gráficos com:
 
 ```bash
 .venv/bin/python trab/ping-pong/artigos/opcao_04_saques_artisticos/reproduzir.py
+.venv/bin/python trab/ping-pong/artigos/opcao_04_saques_artisticos/reproduzir_craig.py
 ```
 
-As dependências usadas são NumPy e Matplotlib, já listadas no ambiente MCD.
-Dados e manifesto ficam em `opcao_04_saques_artisticos/resultados/`. As observações
+As dependências usadas são NumPy, SciPy e Matplotlib, já listadas no ambiente MCD.
+Dados e manifestos ficam em `opcao_04_saques_artisticos/resultados/` (estudo anterior)
+e `opcao_04_saques_artisticos/resultados_craig/` (revisão). Widgets e exportação de
+vídeo do novo notebook não foram executados nesta reprodução. As observações
 manuais do vídeo, seu link e os limites de leitura estão nos arquivos
 `observacoes_video.csv` e `video_referencia.json`. O vídeo não foi incluído no
 repositório; os gráficos do artigo foram produzidos para este estudo.

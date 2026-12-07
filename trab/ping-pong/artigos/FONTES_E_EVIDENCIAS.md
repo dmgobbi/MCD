@@ -70,3 +70,14 @@ A opção 4 tem [mapa próprio de evidências e escopo](opcao_04_saques_artistic
 baseado nos dois arquivos novos, observações de vídeo e reproduções específicas
 do contato não linear. As verificações e restrições do piloto de outubro acima
 não foram promovidas a validação desse novo modelo.
+
+
+## Revisão de 07/12/2026 — gesto da raquete no notebook Craig
+
+A opção 4 foi atualizada com `saque_craig_interativo.ipynb`. O
+[mapa da revisão](opcao_04_saques_artisticos/ESCOLHAS_E_CAMINHO.md) separa o
+modelo linear de gesto/alvos da EDO não linear anterior. Resultados dos três
+ângulos, recuperação de gesto, refinamento e teste de consistência de impulso
+estão em `opcao_04_saques_artisticos/resultados_craig/`. Os alvos são prescritos;
+a menção a calibração TT3D/ACE e a identificação com Craig não são tomadas
+como validação empírica sem os dados correspondentes.

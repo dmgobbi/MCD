@@ -1,31 +1,34 @@
 \input{../preambulo.tex}
-\title{Do saque fantasma à simulação: backspin, atrito limitado e reversão no tênis de mesa}
-\date{3 de dezembro de 2026}
+\title{Saques com backspin: da reversão ao ajuste do gesto da raquete}
+\date{7 de dezembro de 2026}
 \renewcommand{\situacao}{\begin{center}\small
-Estudo computacional da nova etapa de MCD.\\
+Revisão da etapa de MCD com o notebook interativo de saque diagonal.\\
 Comparação visual exploratória; parâmetros propostos, sem ajuste métrico ao vídeo.
 \end{center}}
 \begin{document}
 \maketitle
 \situacao
 \begin{abstract}
-O saque fantasma motiva o estudo do acoplamento entre translação e rotação de
-uma bola de tênis de mesa. Seguindo o exercício do notebook de saques artísticos,
-selecionamos um vídeo, registramos observações visuais aproximadas, propomos
-condições cinemáticas e reproduzimos o modelo fornecido. O voo combina gravidade,
-arrasto e Magnus; o contato usa força normal não linear e atrito sobre uma mancha
-finita. Em três cenários controlados, o backspin produz reversão longitudinal e
-sua combinação com spin tangencial produz deriva lateral. No cenário misto, a
-velocidade longitudinal muda de sinal na saída do quarto impacto, enquanto a
-coordenada lateral atinge aproximadamente $-0{,}344$ m no sexto evento. O contato
-não linear limita a resposta ao aumento de spin, ao contrário do mapa linear
-comparado. Um contraexemplo mostra que a reversão pode ocorrer em um único
-impacto: vários quiques são uma possibilidade dos parâmetros, e não uma
-necessidade universal. A comparação com o vídeo permanece qualitativa, pois
-não foram reconstruídas velocidades métricas ou identificados todos os contatos.
+Este estudo examina duas etapas complementares da modelagem de saques com
+backspin no tênis de mesa: a reversão após contato com a mesa e o ajuste do
+gesto da raquete para uma trajetória prescrita. A primeira etapa reproduz
+voo e contato não linear a partir de estados propostos da bola; a referência
+em vídeo fornece apenas comparação visual exploratória. O backspin produz
+reversão e, quando combinado com spin tangencial, deriva lateral. Na segunda
+etapa, o notebook interativo de saque diagonal, identificado como ``Craig
+Bryant'', acrescenta um mapa linear de impacto e mínimos quadrados limitados
+para ajustar velocidade, direção e altura da raquete a quatro alvos geométricos.
+Reproduzimos contatos a 25°, 30° e 35°, obtendo velocidades de raquete de
+16,06, 17,10 e 18,20 m/s e backspin de 30,75, 38,81 e 47,17 rotações/s,
+respectivamente. Os resultados persistem sob refinamento numérico, mas não
+validam parâmetros de um saque real. Além disso, o mapa linear não satisfaz
+exatamente a relação de impulso angular de uma casca esférica com contato
+pontual: no teste da raquete, o resíduo relativo é de um terço. O trabalho
+separa ajuste geométrico, consistência física e comparação empírica, sem tratar
+os dois modelos de contato como uma única simulação validada.
 \end{abstract}
 \noindent\textbf{Palavras-chave:} saque fantasma; backspin; contato não linear;
-simulação; modelagem matemática.
+simulação; otimização de trajetórias.
 
 \section{Introdução}
 No saque fantasma, uma bola com backspin pode perder o avanço e retornar em
@@ -44,12 +47,15 @@ propor um estado da bola e comparar a trajetória simulada com a observada.
 Este artigo segue esse percurso com uma comparação visual exploratória,
 separando observação, hipótese e resultado numérico.
 
-A pergunta é: \emph{como o backspin e o impulso de atrito explicam a reversão,
-e até onde os exemplos fornecidos sustentam essa explicação?} O recorte começa
-com a bola chegando à mesa na metade adversária. Não são reconstruídos o
-lançamento inicial nem a raquete: isola-se o mecanismo de reversão, usando a
-etapa de ajuste direto do estado da bola prevista no exercício. A busca de
-parâmetros da raquete é um desafio opcional e não foi realizada.
+A revisão incorpora também o notebook \arquivo{saque_craig_interativo.ipynb},
+que parametriza um gesto de raquete e resolve alvos de um saque diagonal com
+backspin~\cite{craig}. A pergunta passa a ser: \emph{como explicar a reversão e
+como construir, no modelo, um gesto que alcance uma trajetória prescrita?}
+Estudamos dois recortes: primeiro, a bola chegando à mesa na metade adversária,
+com contato não linear; depois, a sequência golpe--quique próprio--rede--quique
+adversário com um mapa linear. O novo ajuste não fecha a busca de raquete no
+modelo não linear anterior: é uma formulação complementar, com coeficientes,
+estados iniciais e objetivos diferentes.
 
 \section{Vídeo e observáveis aproximados}
 Escolhemos \emph{Table Tennis Serve Tutorial: Ma Lin ``Ghost'' Serve}, do canal
@@ -168,7 +174,7 @@ A duração curta do contato não implica, isoladamente, necessidade de múltipl
 quiques: uma força maior pode fornecer o impulso em menos tempo. No caso misto,
 as componentes longitudinal e lateral compartilham o mesmo limite vetorial.
 
-\section{Procedimento computacional}
+\section{Experimentos com o contato não linear}
 O executor lê apenas as células numéricas 2, 4, 7, 9, 13 e 15 do notebook,
 com índices a partir de zero. Não executa animações nem importa
 \arquivo{sequencer}, módulo não incluído nos dois arquivos novos. Usa as
@@ -198,7 +204,7 @@ duração em nove velocidades, refinam simultaneamente os passos de voo e contat
 pela metade no caso misto e testam reversão em um impacto. Manifesto, hashes,
 parâmetros e registros acompanham o código.
 
-\section{Resultados}
+\section{Resultados do contato não linear}
 \subsection{Reversão e deriva lateral}
 A Tabela~\ref{tab:quiques} mostra o cenário misto. A primeira inversão de
 $v_x^+$ ocorre no evento 4: a velocidade passa de $+0{,}341$ para
@@ -292,51 +298,203 @@ $\mu_k(1+e)|v_z^-|\approx1{,}27$ m/s, superior ao avanço inicial de
 $0{,}15$ m/s. Não se afirma que esse estado tenha sido observado no vídeo
 ou produzido por uma raquete real.
 
+\section{Do gesto da raquete à trajetória-alvo: notebook Craig}
+\subsection{O que muda em relação à etapa anterior}
+O novo notebook é autocontido, não usa quaternions no cálculo translacional e
+substitui o contato por um mapa instantâneo linear. A posição e a velocidade
+são integradas por RK4; o spin permanece constante em cada trecho de voo.
+Os coeficientes aerodinâmicos são $C_D=0{,}46$ e $C_L=0{,}24$, diferentes de
+$0{,}40$ e $0{,}20$ usados nos ensaios anteriores. A menção a calibração com
+dados TT3D/ACE é uma alegação do notebook: esses dados e seu ajuste não
+acompanharam o arquivo, de modo que não verificamos essa calibração.
+
+A origem passa para o centro da mesa, com $x_c\in[-1{,}37,1{,}37]$ m e rede
+em $x_c=0$. Para relacionar apenas as posições, $x_c=x-1{,}37$ m; a mudança
+de origem não torna comparáveis, por si, trajetórias de modelos distintos.
+O nome ``Craig Bryant'' identifica o exemplo didático. O arquivo não traz
+vídeo ou medições de um saque de Craig; não o apresentamos como reconstrução
+experimental de seu gesto.
+
+A raquete é uma superfície em translação, sem velocidade angular. A direção
+do centro da bola ao contato, para elevação $\alpha$ abaixo do equador e
+azimute $\beta$, é
+\begin{equation}
+\vet n=(-\cos\alpha\cos\beta,-\cos\alpha\sin\beta,-\sin\alpha).
+\end{equation}
+A normal da face voltada para a bola é $-\vet n$. Para velocidade de raquete
+$V_r$, ângulo de descida $d$ e desvio horizontal $s$, tem-se
+\begin{equation}
+\vet v_r=V_r(\cos d\cos s,-\cos d\sin s,-\sin d).
+\end{equation}
+A velocidade da bola relativa à superfície é transformada à base local,
+recebe o mapa de contato e retorna ao mundo. Para $\vet u=\vet v_b-\vet v_r$,
+no referencial local,
+\begin{align}
+\vet u^+&=A\vet u^-+B\vet\omega^-,&
+\vet\omega^+&=C\vet u^-+D\vet\omega^-,\\
+A&=\mathrm{diag}(1-k_v,1-k_v,-e),&
+D&=\mathrm{diag}(1-k_\omega,1-k_\omega,1),\\
+B&=k_vR\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},&
+C&=\frac{k_\omega}{R}\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}.
+\end{align}
+Os parâmetros $(e,k_v,k_\omega)$ são $(0{,}85,0{,}60,0{,}60)$ na raquete e
+$(0{,}93,0{,}32,0{,}32)$ na mesa. O spin inicial é zero. A chegada ao golpe
+usa lançamento balístico vertical e velocidade lateral constante entre
+$y_{\rm ini}=0{,}10$ e $y_{\rm golpe}=0{,}50$ m. Trata-se de uma idealização
+cinemática do lançamento, não de uma estimação a partir do vídeo.
+
+\subsection{Quatro parâmetros ajustados para quatro alvos}
+Fixam-se golpe a 10 cm atrás da borda proximal, posição lateral de 50 cm,
+ápice de 60 cm e azimute de contato $\beta=20^\circ$. O vetor ajustado é
+$\vet\theta=(V_r,d,s,z_{\rm golpe})$. Os alvos são: primeiro quique a 15 cm
+da borda proximal, folga de 12 cm entre a base da bola e a rede, segundo quique
+a 30 cm da borda distal e $y_2=-26{,}25$ cm.
+
+Com distâncias em centímetros, os resíduos usados são
+\begin{equation}
+\vet r(\vet\theta)=\left(
+\frac{q_1-15}{1},\frac{f-12}{0{,}5},
+\frac{q_2-30}{1},\frac{y_2+26{,}25}{1}\right),\qquad
+\min_{\vet\theta}\frac12\norm{\vet r(\vet\theta)}^2.
+\end{equation}
+As escalas de 1 cm e 0,5 cm são pesos escolhidos pelo código, não erros de
+medição conhecidos. O ajuste usa \arquivo{scipy.optimize.least_squares},
+com limites e o método padrão de região de confiança reflexiva~\cite{lsq}.
+Os limites de busca são $1\le V_r\le40$ m/s,
+$-10^\circ\le d\le60^\circ$, $-90^\circ\le s\le90^\circ$ e
+$0{,}03\le z_{\rm golpe}\le0{,}40$ m. Há até quatro inícios; a rotina pode
+encerrar ao encontrar custo inferior a $10^{-4}$. Não há garantia de ótimo
+global, unicidade do gesto ou velocidade fisicamente mínima.
+
+O custo é geométrico, não energia ou esforço muscular. Ao variar $\alpha$,
+a raquete e a altura do golpe são ajustadas novamente. Assim, a comparação
+não isola apenas o efeito de mudar o ponto de contato mantendo o resto fixo.
+
+\subsection{Resultados reproduzidos e refinamento}
+Executamos as células numéricas 2, 4 e as definições da célula 10, sem widgets
+ou codificação de vídeos. O ajuste usa passo de 2 ms, como no notebook; as
+soluções são reavaliadas com 1 ms e 0,5 ms, sem novo ajuste. Para os parâmetros
+padrão, o primeiro quique ocorre em $(-1{,}220,0{,}383)$ m e o segundo em
+$(1{,}070,-0{,}2625)$ m. A folga da base da bola sobre a rede é 12,0003 cm.
+Isso verifica os alvos internos, não todas as regras esportivas do saque.
+
+\begin{table}[htbp]
+\centering
+\caption{Gestos reotimizados para os mesmos quatro alvos, com avaliação a 1 ms.
+As rotações são componentes em eixos fixos da mesa.}\label{tab:craig}
+\begin{tabular}{rrrrr}
+\toprule
+Contato & Raquete & Bola & Backspin & Spin vertical\\
+($^\circ$) & (m/s) & (m/s) & (rot/s) & (rot/s)\\
+\midrule
+25 & 16,061 & 11,682 & 30,754 & 62,433\\
+30 & 17,102 & 12,135 & 38,812 & 62,077\\
+35 & 18,196 & 12,605 & 47,173 & 60,998\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:craig} reproduz os números salvos no notebook com mais casas
+decimais. A maior elevação abaixo do equador acompanha maior backspin e maior
+velocidade de raquete nas três soluções encontradas; isso não estabelece
+monotonicidade em todo o domínio. Nenhuma dessas três soluções exige menos
+de 15 m/s de raquete, mas não foi feita busca para excluir outros gestos.
+
+No caso de 30°, a bola sai com velocidade de aproximadamente 12,135 m/s e
+spin $(-24{,}014,-38{,}812,62{,}077)$ rot/s. As componentes não são uma
+decomposição no referencial móvel da trajetória: ``backspin'' é aqui o valor
+$-\omega_y/(2\pi)$, conforme a convenção didática do arquivo. Partindo do gesto
+alterado de 14 m/s, descida de 15°, desvio de 40° e altura de 9 cm, o solver
+recupera uma solução de 17,102 m/s e custo aproximado de $9{,}31\times10^{-26}$
+na malha de ajuste. É um teste de recuperação local, não prova de unicidade.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{craig_trajetorias.pdf}
+\caption{Trajetórias de 25°, 30° e 35° após reotimização. A proximidade das
+curvas decorre dos alvos comuns; velocidade e spin diferem entre os gestos.}
+\label{fig:craig}
+\end{figure}
+
+Na malha de 1 ms, o maior desvio absoluto de qualquer alvo entre as três
+soluções é $8{,}96\times10^{-4}$ cm. Entre 1 ms e 0,5 ms, a maior mudança de
+um observável é $1{,}92\times10^{-4}$ cm. A classificação geométrica é
+preservada. Esses valores pequenos caracterizam a discretização da simulação;
+não correspondem à precisão de um saque real. O custo quase nulo na malha de
+2 ms não elimina erro de discretização ou de modelagem.
+
+\subsection{Ajuste geométrico não resolve a consistência do impacto}
+Para contato pontual em uma superfície sem rotação, sem binário independente,
+a identidade necessária é
+\begin{equation}
+J\,\Delta\vet\omega=\vet r\times m\,\Delta\vet v,
+\qquad \vet r=R\vet n,\qquad J=\frac23mR^2.
+\end{equation}
+Aplicada às matrizes locais do notebook, essa identidade exige
+\begin{equation}
+Jk_\omega=mR^2k_v,\quad\text{ou seja,}\quad k_\omega=\frac32k_v.
+\end{equation}
+O arquivo adota $k_\omega=k_v$ na mesa e na raquete. No golpe padrão,
+a norma de $J\Delta\vet\omega-\vet r\times m\Delta\vet v$, dividida pela
+norma de $\vet r\times m\Delta\vet v$, é $0{,}3333$. A alteração de momento
+angular equivale a dois terços daquela exigida pelo impulso translacional
+sob essas hipóteses. Esse teste delimita a interpretação de esfera oca com
+impulso pontual; não invalida automaticamente um mapa empírico com hipóteses
+diferentes, mas sua calibração física precisa ser demonstrada.
+
+Não modificamos os coeficientes silenciosamente nem tratamos o mapa como a
+mesma EDO não linear usada nas seções anteriores. Uma futura correção exigiria
+reajustar os gestos e repetir os ensaios. O código também tem singularidade
+da base local quando a normal é paralela ao eixo vertical; os casos de
+25° a 35° não atingem esse polo.
+
 \section{Discussão e alcance do exercício}
-A etapa atual passa do golpe dirigido a um alvo para a interpretação de um
-efeito. Sua contribuição está em reproduzir o modelo e distinguir reversão,
-saturação e deriva, sem alegar novo método ou novidade tática. O relatório
-fornecido é uma fonte didática, não uma medição independente do notebook.
+A revisão acrescenta uma construção do saque a partir do gesto, com posição
+do contato, velocidade da raquete, dois quiques e passagem pela rede. Isso
+avança em relação à proposta anterior de apenas injetar o estado da bola,
+mas o faz em outro modelo de impacto. A comparação em vídeo de Ma Lin continua
+visual; não surgiram no novo arquivo medições que identifiquem velocidade,
+spin ou um gesto real de Craig Bryant.
 
-O vídeo permite leitura de recuo aparente, mas não fornece neste estudo spin,
-velocidade métrica ou contagem segura de todos os quiques. Não resolvemos um
-problema inverso de identificação. Também não reconstruímos a raquete, a
-passagem sobre a rede ou a primeira sequência completa do saque. Os portais
-geométricos descritos no notebook não certificam, isoladamente, todas as regras
-esportivas ou eficácia competitiva.
+Quanto ao exercício, dispomos agora de observáveis projetados, estados
+propostos, simulação não linear da reversão e ajuste geométrico da raquete
+no modelo linear. Ainda não há uma única solução que conecte vídeo calibrado,
+gesto real e contato não linear. A viabilidade geométrica do código considera
+os centros da bola nos quiques e a folga na rede; não certifica todas as regras
+de lançamento, visibilidade, bordas ou eficácia competitiva.
 
-Quanto ao entregável da Seção 11, apresentamos link, observáveis projetados
-com incerteza, estados propostos e justificativa, código, gráfico comparativo
-e discussão das divergências. A parte quantitativa da comparação permanece
-limitada por edição temporal, perspectiva e oclusão. Para avançar, um trecho
-sem cortes deve ser calibrado pela mesa, seus impactos devem ser marcados e
-os parâmetros ajustados com uma medida de erro explícita. A otimização da
-raquete permanece fora do recorte opcional adotado.
+O notebook oferece controles interativos e geradores de vídeos. Nesta revisão,
+suas funções foram lidas, mas widgets em uma interface Jupyter e exportação
+multimídia não foram executados. Os resultados reproduzidos são os numéricos
+e gráficos estáticos. Os exercícios sobre outros alvos, dados ACE e varredura
+completa de ângulos permanecem sugestões, sem resultados presumidos.
 
-Outros limites são coeficientes agregados, Magnus constante, pressão uniforme,
-regularização do atrito e reinício do voo sem propagar posição e duração do
-contato. A pequena diferença entre duas malhas não implica pequeno erro físico.
-Revisar esses aspectos e testar a quadratura da mancha precede conclusões
-quantitativas sobre um saque real.
+Os limites do primeiro modelo incluem pressão uniforme, regularização do
+atrito e reinício simplificado entre contato e voo. Os do novo modelo incluem
+impactos instantâneos sem saturação de Coulomb, ausência de rotação da raquete
+e coeficientes sem evidência de calibração fornecida. Ambos usam Magnus
+constante. A pequena sensibilidade às malhas não assegura fidelidade física,
+e quatro alvos prescritos não equivalem a quatro medições independentes.
 
 \section{Conclusão}
-O modelo reproduz, em cenários controlados, reversão por backspin e deriva
-lateral quando se acrescenta spin tangencial. O contato não linear limita a
-resposta ao aumento da rotação. No caso misto, a inversão começa na saída do
-quarto impacto, e a bola permanece sobre a mesa nos seis eventos acompanhados.
-Outro ensaio demonstra reversão em um único impacto, delimitando a explicação
-baseada apenas na duração curta do contato.
+Os dois notebooks permitem estudar níveis complementares do problema. A EDO
+não linear reproduz reversão por backspin e deriva lateral em estados
+controlados; vários quiques não são uma necessidade universal. O notebook
+Craig permite ajustar o gesto para alcançar quatro alvos. Nos contatos de
+25°, 30° e 35°, as soluções reproduzidas requerem raquetes a aproximadamente
+16,06, 17,10 e 18,20 m/s, com backspin crescente. A reavaliação em malhas mais
+finas preserva os alvos geométricos dentro das diferenças numéricas relatadas.
 
-A referência em vídeo oferece comparação visual exploratória, sem identificação
-métrica do saque. Código, parâmetros e registros documentam o que foi realizado
-e permitem transformar a próxima etapa em comparação quantitativa, mantendo
-hipóteses simuladas separadas de medições do atleta.
+O avanço é computacional e didático. A inconsistência de impulso do mapa
+linear, sob a hipótese de casca esférica com contato pontual, e a ausência de
+comparação métrica com vídeo impedem promover o ajuste a uma reconstrução
+física validada do saque. Código, manifestos e dados mantêm essas etapas
+separadas e tornam a próxima revisão verificável.
 
 \begin{thebibliography}{9}
 \bibitem{notebook} MATERIAL DIDÁTICO DE MCD.
 \emph{A matemática do saque de efeito em tênis de mesa: quaternions, contato e o
 ``saque fantasma''}. Notebook \arquivo{saques_artisticos_matematica(1).ipynb},
-44 células. Consultado em 3 dez. 2026.\
+44 células. Consultado em 3 dez. 2026.
 Origem e autoria do código não confirmadas.
 \bibitem{bortolon} BORTOLON, Saulo.
 \emph{A matemática do saque de efeito em tênis de mesa: quaternions, contato
@@ -360,5 +518,13 @@ Coefficient of Restitution Interpreted as Damping in Vibroimpact.
 \emph{Table Tennis Serve Tutorial: Ma Lin ``Ghost'' Serve}. YouTube.
 \url{https://www.youtube.com/watch?v=J7gJwbsXEFM}.
 Consulta e inspeção de quadros em 3 dez. 2026; trecho aproximado 27,1--27,8 s.
+\bibitem{craig} MATERIAL DIDÁTICO DE MCD.
+\emph{Saque com backspin diagonal (``Craig Bryant''): do gesto da raquete ao vídeo}.
+Notebook \arquivo{saque_craig_interativo.ipynb}, 22 células.
+Consultado em 7 dez. 2026. Origem e autoria do código não confirmadas.
+\bibitem{lsq} SCIPY.
+\emph{scipy.optimize.least\_squares}. Documentação oficial.
+\url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html}.
+Consultada em 7 dez. 2026; versão do ambiente no manifesto.
 \end{thebibliography}
 \end{document}

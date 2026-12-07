@@ -1,0 +1,28 @@
+{
+  "data": "2026-12-07",
+  "notebook": "saque_craig_interativo.ipynb",
+  "notebook_sha256": "7b40bc85a7a25e95af6faef4d5d5b04047becd0ce8a6e34424832603d074128d",
+  "script_sha256": "6bbc5ecb87950b244d760e9666b406ae905398e2ec85a7c22e2b4b907f48633c",
+  "celulas_base_zero": [
+    2,
+    4,
+    10
+  ],
+  "celula10": "ALVO_PADRAO e funções; exemplo final excluído",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.1",
+  "passos_s": {
+    "ajuste": 0.002,
+    "avaliacao": 0.001,
+    "refinamento": 0.0005
+  },
+  "saidas": {
+    "angulos.csv": "21ca1a0ecae2344b2df0962373fe0d92500a2317de2dfc5477d8e41210659886",
+    "resumo.json": "f2f9703011c2116f9ab5242e9dca9608656d48b58c34787484c5888a32f788da",
+    "trajetoria_25graus.npz": "c2910719da0e1af9eff18732b929de88118e70188854469937f2347a02aa6e1d",
+    "trajetoria_30graus.npz": "ced52d2ba6866c9158c1bbb53cd2df726351299f7945265b9c2d587a62494d5c",
+    "trajetoria_35graus.npz": "36ef52f5020bf74641939e6a9b246b4f5df7826227dd787b007f8b2ae722a90c"
+  }
+}

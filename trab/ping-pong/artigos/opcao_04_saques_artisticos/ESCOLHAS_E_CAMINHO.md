@@ -1,132 +1,155 @@
-# Artigo 4 — Saques artísticos: escolhas, evidências e reprodução
+# Artigo 4 — Reversão e ajuste do gesto da raquete
 
-Preparado em **03/12/2026**. Arquivos principais: [PDF](artigo.pdf) e
-[LaTeX](artigo.tex). São 7 páginas, no formato dos artigos anteriores, com data,
-texto e referências próprios desta etapa.
+Preparado em **03/12/2026** e revisado em **07/12/2026** com
+`saque_craig_interativo.ipynb`. Versão atual: [PDF, 9 páginas](artigo.pdf) e
+[LaTeX](artigo.tex). A versão de 7 páginas de 03/12 permanece no histórico Git,
+no commit `9394e6f`; o PDF atual incorpora o novo estudo.
 
-## Pergunta e recorte
+## Pergunta e recorte atual
 
-Como o backspin e o impulso de atrito produzem uma reversão, e quais afirmações
-os novos exemplos sustentam? O artigo começa com chegada pré-impacto na metade
-adversária; não reconstrói o golpe da raquete ou a legalidade completa do saque.
-O relatório `relatorio-2.pdf` é atribuído a Saulo Bortolon conforme sua capa. A
-nova redação não atribui ao aluno autoria do código ou das fontes fornecidas.
+Como explicar a reversão por backspin e construir, no modelo, um gesto que
+atinja uma trajetória prescrita? O texto agora tem dois estudos complementares:
 
-As referências locais, a extração de equações e as reproduções são independentes
-dos resultados do piloto de outubro. Os artigos anteriores não foram reescritos.
-
-## Correspondência com a Seção 11 do notebook
-
-| Orientação | Implementação no artigo | Limite |
-|---|---|---|
-| Escolher vídeo real | Tutorial de Ma Lin, canal PingSunday EmRatThich; URL e trecho em `video_referencia.json` | Escolhido nesta redação; o usuário não havia escolhido um vídeo |
-| Extrair observáveis | Quatro posições aproximadas da bola na imagem, entre 27,1 e 27,8 s de reprodução | ±8 px de tolerância visual e ±0,1 s conservador; sem homografia ou escala de câmera lenta |
-| Contar quiques, identificar reversão e estimar velocidade | Recuo aparente de cerca de 60 px identificado; falta de contagem e velocidade métrica documentada | Não inventa contatos ocultos por legenda/enquadramento nem equipara pixels a metros |
-| Propor estado e justificativa | Estado da célula 32 e dois controles; condição ideal de rolamento derivada | Estado herdado e proposto, sem ajuste inverso ao vídeo |
-| Simular e comparar | CSVs por impacto, três gráficos no artigo e curvas de trajetória | Comparação visual em painéis distintos, não erro quantitativo vídeo–modelo |
-| Discutir divergências | Escalas, parâmetros, regularização, encadeamento do contato, portais e limites físicos | Não declara validação empírica do simulador |
-| Desafio opcional da raquete | Mantido como continuação | Não executado; `sequencer.py` não veio nos dois arquivos novos |
-
-O artigo contém os itens do relatório proposto, mas **a comparação quantitativa
-com um saque real permanece incompleta**: número total de quiques, velocidade em
-m/s e spin não foram extraídos com segurança. O aluno deve revisar as anotações
-visuais e ampliar a observação antes de apresentar reconstrução métrica do saque.
-
-## Evidências e fontes
-
-Consulta em **03/12/2026**. `verified` significa verificação no alcance indicado;
-não certifica todas as afirmações da fonte.
-
-| ID | Afirmação / uso | Estado | Fonte e alcance |
+| Estudo | Entrada e objetivo | Modelo e executor | Alcance |
 |---|---|---|---|
-| E1 | Orientações do exercício e funções numéricas | `verified` | `../../saques_artisticos_matematica(1).ipynb`, 44 células; célula 43 contém o enunciado |
-| E2 | Etapa de saques artísticos e atribuição do relatório | `source-claim` | `../../relatorio-2.pdf`, 7 páginas; texto local lido com `pdftotext`; capa identifica Saulo Bortolon |
-| E3 | Vídeo de referência e retorno projetado | `verified` no alcance visual | [Tutorial no YouTube](https://www.youtube.com/watch?v=J7gJwbsXEFM); metadados obtidos e quadros examinados; anotações manuais são aproximadas |
-| E4 | Existência de estudo do ghost serve em 2019 | `verified` quanto a título/autores/resumo indexado | [Mohammed, Lakhan e Comissiong](https://www.iaeng.org/publication/WCE2019/WCE2019_pp36-41.pdf); título correto é **A Mathematical Model for the Table Tennis Ma Lin Ghost Serve**, diferente do título nos dois arquivos fornecidos. Não foi possível obter o texto integral nesta consulta |
-| E5 | Modelo dissipativo de contato de Hunt–Crossley | `verified` quanto ao registro e resumo | [Hunt e Crossley, 1975](https://doi.org/10.1115/1.3423596), ASME, 42(2), 440–445; não atribui ao artigo todos os detalhes da implementação |
-| E6 | Referência RKMK | `source-claim` dos materiais locais | [Sveier et al., 2019](https://doi.org/10.2514/1.G004578); mantida a bibliografia anterior, sem nova leitura integral |
-| E7 | Números das tabelas, duração e refinamento | `verified` computacionalmente | `resultados/*.csv`, `resumo.json`, `manifesto.json`; produzidos pelo executor atual |
-| E8 | Necessidade universal de vários quiques | Contradita pelo teste local | `resumo.json`, `reversao_um_quique`; entrada `v=(0.15,0,-3)`, `w=(0,-500,0)` dá `vx_saida≈-1.1247` m/s |
-| E9 | Saída lateral perto da rede demonstrada no exemplo de seis eventos | `unknown` / não demonstrada | Na janela reproduzida, todos os impactos continuam na mesa e `abs(y6)≈0.344<0.7625` m |
-| E10 | Relação de rolamento e limite de impulso | `inference` / derivação explícita | Equações do artigo a partir de impulso e inércia de casca esférica; hipóteses planas declaradas |
-| E11 | Correspondência exata do código com modelo de Rémond | `unknown` | Fontes novas não trazem identificação bibliográfica suficiente; não foi inventada uma referência |
+| A — Reversão e atrito limitado | Estado proposto da bola antes de um impacto na metade adversária; seis eventos | Contato não linear do notebook `saques_artisticos_matematica(1).ipynb`; `reproduzir.py` | Reprodução da reversão, deriva e limite de atrito; resultados de 03/12 preservados |
+| B — Gesto para alvos geométricos | Gesto da raquete, lançamento idealizado, quique próprio, rede e quique adversário | Mapa linear do novo notebook; `reproduzir_craig.py` | Ajuste por mínimos quadrados e avaliação de 25°, 30° e 35°; executado em 07/12 |
 
-O vídeo é tutorial/republicação, não um experimento controlado. Sua descrição
-não é usada como evidência de velocidades ou parâmetros físicos. Os dois
-arquivos fornecidos também não são duas validações independentes: apresentam
-o mesmo arcabouço e exemplos relacionados.
+O novo estudo não substitui a EDO não linear por uma versão supostamente
+idêntica. Mudam o mapa de contato, os coeficientes aerodinâmicos, a origem de
+coordenadas, os estados e os objetivos. Sua identificação como “Craig Bryant”
+vem do notebook, não de uma reconstrução medida de um saque desse jogador.
 
-## Correções de interpretação incorporadas
+O relatório `relatorio-2.pdf` é atribuído a Saulo Bortolon conforme sua capa.
+A nova redação não atribui ao aluno autoria do código dos materiais fornecidos.
+Nenhum dos notebooks de origem foi editado. Os artigos 1–3 foram preservados.
 
-- O estado da célula 32 tem `vz=-1`: é **pré-impacto**, apesar do comentário
-  original dizer “logo após um quique”.
-- O notebook imprime `vv[-1,0]`, velocidade **antes** do contato. Registramos as
-  duas velocidades; a primeira saída negativa é a do impacto 4, enquanto a
-  primeira entrada negativa aparece no evento 5.
-- A necessidade de vários quiques não decorre apenas de duração submilissegundo.
-  Um teste adicional do mesmo modelo encontra reversão no primeiro impacto.
-- A bisseção ajusta `cN`; `kN` e `n` são fixados. Isso não é calibração simultânea
-  dos dois coeficientes a partir de medições.
-- O atrito dinâmico implementado na mesa é `mu_k=0.22`, enquanto `mu_s=0.25`.
-  O código regulariza baixas velocidades, sem aderência estática exata.
-- O expoente `n=1.3` não é o hertziano clássico `1.5`. A geometria de raio
-  `sqrt(R*delta)` não transforma pressão uniforme em distribuição hertziana.
-- A atualização de quaternion é à esquerda, com velocidade angular no mundo;
-  o texto não repete sem ressalvas a fórmula à direita do notebook.
-- Não foram reproduzidas as alegações de novidade tática nem de saída lateral
-  perto da rede como se tivessem sido demonstradas nesta janela.
+## Correspondência com a Seção 11 do notebook anterior
 
-Os arquivos novos de origem foram preservados, sem edições.
+| Orientação | Implementação atual | Limite |
+|---|---|---|
+| Escolher vídeo real | Tutorial de Ma Lin; metadados e trecho em `video_referencia.json` | Não é vídeo de Craig; nenhuma nova observação de vídeo foi feita em 07/12 |
+| Extrair observáveis | Quatro posições da bola na imagem entre 27,1 e 27,8 s de reprodução | Tolerância visual ±8 px e temporal conservadora ±0,1 s; sem homografia ou escala de câmera lenta |
+| Contar quiques e estimar velocidade | Recuo aparente de cerca de 60 px identificado; impossibilidade de contagem/velocidade métrica documentada | Não inventa contatos ocultos, nem converte pixels em metros |
+| Propor estado da bola | Estado da célula 32 anterior e dois controles | Hipóteses ilustrativas, não parâmetros medidos no atleta |
+| Simular e comparar | CSVs e figuras da reversão; comparação visual em painéis distintos | Sem erro quantitativo vídeo–modelo |
+| Desafio opcional da raquete | Agora há ajuste de quatro parâmetros para quatro alvos no notebook Craig | Não é solução de raquete para o contato não linear anterior nem identificação a partir do vídeo |
+| Discutir divergências | Diferenças de modelo, impulso, calibração, discretização e comparação empírica | Bons alvos geométricos não certificam consistência física ou todas as regras esportivas |
+
+A reconstrução quantitativa de um saque real continua incompleta: spin,
+velocidade métrica e contagem total de quiques não foram extraídos com segurança.
+O avanço é a construção geométrica de um gesto em outro modelo de contato.
+
+## Fontes e evidências
+
+Consulta inicial em 03/12; novas evidências consultadas e reproduzidas em
+**07/12/2026**. `verified` é restrito ao alcance indicado.
+
+| ID | Uso / afirmação | Estado | Artefato e alcance |
+|---|---|---|---|
+| E1 | Orientações e contato não linear | `verified` local | `../../saques_artisticos_matematica(1).ipynb`, 44 células; exercício na célula 43 |
+| E2 | Relatório da etapa anterior e atribuição | `source-claim` | `../../relatorio-2.pdf`, 7 páginas; capa identifica Saulo Bortolon |
+| E3 | Vídeo e coordenadas projetadas | `verified` no alcance visual | [Tutorial de Ma Lin](https://www.youtube.com/watch?v=J7gJwbsXEFM); inspeção em 03/12, sem calibração métrica |
+| E4 | Estudo do ghost serve em 2019 | `verified` quanto ao registro indexado | [Mohammed, Lakhan e Comissiong](https://www.iaeng.org/publication/WCE2019/WCE2019_pp36-41.pdf); título correto: **A Mathematical Model for the Table Tennis Ma Lin Ghost Serve**. Sem leitura integral nesta redação |
+| E5 | Família de contato Hunt–Crossley | `verified` quanto ao registro/resumo | [Hunt e Crossley, 1975](https://doi.org/10.1115/1.3423596); não verifica todos os detalhes locais |
+| E6 | Referência RKMK | `source-claim` dos materiais | [Sveier et al., 2019](https://doi.org/10.2514/1.G004578); referência anterior, sem nova leitura integral |
+| E7 | Reversão, duração, refinamento não linear | `verified` computacionalmente em 03/12 | `resultados/*.csv`, `resumo.json` e `manifesto.json`; preservados nesta revisão |
+| E8 | Vários quiques não são obrigatórios | `verified` como contraexemplo do modelo | `resultados/resumo.json`, `reversao_um_quique`; saída `vx≈-1.1247` m/s |
+| E9 | Saída lateral perto da rede | `unknown` / não demonstrada nos seis eventos | Todos os eventos reproduzidos ficam sobre a mesa; `abs(y6)≈0.344<0.7625` m |
+| E10 | Relação de rolamento e limite de impulso | `inference` / derivação explícita | Equações no artigo para casca esférica e hipóteses declaradas |
+| E11 | Correspondência bibliográfica exata com Rémond | `unknown` | A fonte anterior não identifica referência suficiente; nenhuma foi inventada |
+| E12 | Modelo e ajuste geométrico do gesto | `verified` local | `../../saque_craig_interativo.ipynb`, 22 células; constantes/mapas na 2, simulação na 4 e solver na 10 |
+| E13 | Valores de velocidade/spin para 25°, 30°, 35° | `verified` computacionalmente | `resultados_craig/angulos.csv`; reotimização de cada ângulo e avaliação a 1 ms |
+| E14 | Persistência geométrica após refinamento | `verified` no ensaio | `resultados_craig/resumo.json`; solução ajustada a 2 ms, reavaliada a 1 ms e 0,5 ms sem reajuste |
+| E15 | Identidade de impulso do novo mapa | `inference` analítica e `verified` no teste | `consistencia_impulso_raquete` no resumo; resíduo relativo de 1/3 sob hipóteses de contato pontual/casca esférica |
+| E16 | `least_squares` resolve mínimos quadrados locais com limites | `verified` documental | [Documentação SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html), consultada em 07/12; página 1.18.0 e ambiente 1.18.1 registrado no manifesto |
+| E17 | Coeficientes “calibrados TT3D/ACE” | `source-claim`, calibração `unknown` | Comentário do novo notebook; dados, relatório de ajuste e incertezas não acompanharam o arquivo |
+| E18 | Reconstrução de saque real de Craig Bryant | `unknown` | O novo notebook não contém vídeo/medições; os alvos são declarados como escolhas |
+
+## Resultados novos e interpretação
+
+Para contatos a 25°, 30° e 35°, a velocidade da raquete reproduzida é
+16,0609, 17,1018 e 18,1961 m/s; o backspin é 30,7537, 38,8123 e
+47,1730 rot/s. Os quatro alvos são 15 cm, 12 cm, 30 cm e −26,25 cm.
+O estado padrão de 30° dá aproximadamente 12,135 m/s de bola, com componentes
+fixas de spin (−24,014, −38,812, 62,077) rot/s.
+
+O custo quase nulo é a metade da soma dos quadrados de resíduos geométricos
+escalados, não energia ou esforço. A reotimização de outros quatro parâmetros
+impede tratar a comparação como variação isolada da elevação. O solver é local,
+usa até quatro inícios e pode encerrar cedo; não prova unicidade, velocidade
+mínima ou ótimo global.
+
+Na malha de 1 ms, o maior desvio de um alvo é `0.0008962200` cm; entre 1 ms e
+0,5 ms a maior mudança é `0.0001918179` cm. Essa precisão é numérica, sem
+correspondência demonstrada com erro físico. O teste recupera a solução padrão
+a partir do gesto alterado do notebook.
+
+### Consistência do contato
+
+Para uma casca esférica com inércia `J=2mR²/3` e impulso pontual sem binário
+independente, `J Δω = r × m Δv`. As matrizes exigiriam `k_w=1.5*k_v`, mas
+mesa e raquete adotam `k_w=k_v`. O teste do gesto padrão tem resíduo relativo
+`0.3333333333`, normalizado pela norma do momento do impulso. Isso é uma
+limitação da interpretação mecânica sob essas hipóteses, não uma rejeição
+indiscriminada de modelos empíricos nem atribuição de erro à literatura original.
+
+Os coeficientes não foram alterados: corrigir o modelo exige resolver novamente
+os gestos e repetir os testes. A base local também fica singular no polo
+vertical; os ângulos 25°–35° ficam fora dessa degenerescência.
 
 ## Reprodução
 
 Na pasta `periodo-8/MCD`:
 
 ```bash
+# Estudo anterior, contato não linear (NumPy e Matplotlib):
 .venv/bin/python trab/ping-pong/artigos/opcao_04_saques_artisticos/reproduzir.py
+# Novo estudo, gesto e alvos (acrescenta SciPy):
+.venv/bin/python trab/ping-pong/artigos/opcao_04_saques_artisticos/reproduzir_craig.py
 ```
 
-O script usa NumPy e Matplotlib, carrega somente as seis células numéricas
-explicitamente selecionadas e não depende do caminho `/home/claude/saque_artistico`.
-Executa três trajetórias de seis eventos, quatro comparações de atrito, nove
-impactos de duração, um caso de reversão imediata e o refinamento misto.
-Recria os CSVs, NPZs, gráficos e manifesto; não altera o notebook original.
-O wrapper original descarta posição e duração no reinício do voo, limite
-explicitado no artigo. Não foi corrigido silenciosamente para essa reprodução.
+O novo executor carrega células 2 e 4 e as definições/alvo da 10, sem o exemplo
+final dessa célula. Roda o padrão, três ângulos, refinamentos, recuperação de
+gesto alterado e testes de impulso e singularidade da base. Cria
+`resultados_craig/`, manifesto próprio e `craig_trajetorias.pdf/png`.
+O executor anterior e seus dados não foram alterados nesta revisão.
 
-Para recompilar somente o artigo 4, dentro desta pasta:
+Para compilar somente o artigo 4, nesta pasta:
 
 ```bash
 pdflatex -interaction=nonstopmode -halt-on-error artigo.tex
 pdflatex -interaction=nonstopmode -halt-on-error artigo.tex
 ```
 
-O script `../compilar.sh` também inclui a opção 4. As três figuras citadas no
-PDF são geradas pelo executor; `saturacao.pdf` é uma figura complementar,
-enquanto a tabela de saturação é apresentada no artigo.
+`../compilar.sh` inclui a opção 4. O artigo usa três figuras próprias: `trajetorias.pdf`,
+`comparacao_visual.pdf` e `craig_trajetorias.pdf`. Há quatro tabelas: as três
+anteriores e a nova de ângulos. `saturacao.pdf` continua como figura complementar
+não citada.
 
-### Rastreabilidade do vídeo
+### Interface e vídeo
 
-A cópia de inspeção foi obtida temporariamente com `yt-dlp`, formato `134`.
-O vídeo e os quadros não foram incluídos no repositório; metadados selecionados,
-hash do vídeo e anotações próprias ficam em `video_referencia.json` e
-`observacoes_video.csv`. Não são armazenados URLs temporários assinados.
-Os quadros foram amostrados com FFmpeg, a partir de 27 s, a 10 quadros/s; quatro
-amostras foram ampliadas para leitura manual. É possível repetir a leitura
-com uma cópia de inspeção equivalente, respeitando edição e resolução.
-`yt-dlp` e `imageio-ffmpeg` foram instalados no ambiente local apenas para esta
-inspeção; não são dependências para reproduzir os cálculos a partir das anotações.
+Widgets e codificação de vídeo do novo notebook foram inspecionados no código,
+mas não executados em interface Jupyter. Não se declara teste manual de botões
+ou geração dos MP4 nesta revisão. NumPy, SciPy e Matplotlib bastam para o novo
+executor; o notebook interativo ainda requer `ipywidgets` e FFmpeg (ou o caminho
+alternativo GIF/Pillow descrito em seu código).
 
-## Verificação e próximo passo
+A referência anterior de vídeo continua documentada em `video_referencia.json`
+e `observacoes_video.csv`. A cópia de inspeção foi obtida temporariamente com
+`yt-dlp`, formato 134, em 03/12. Vídeo e quadros não foram incorporados ao
+repositório; preservam-se link, hash e anotações próprias. Nada no novo estudo
+transforma esses pixels em dados métricos de Craig.
 
-- Executor concluído sem exceções; a saída registra calibração e refinamento.
-- PDF compilado em duas passagens; referências cruzadas e citações resolvidas.
-- Tabelas conferidas contra os CSVs; gráficos inspecionados no PDF.
-- Hashes dos materiais de origem preservados no manifesto.
+## Verificações e continuação
 
-Antes de uma entrega quantitativa: escolher um trecho de melhor visibilidade,
-confirmar a escala de câmera lenta, calibrar a mesa e marcar os impactos;
-depois ajustar parâmetros e comparar com observações que não participaram do
-ajuste. Autoria do novo texto, adequação ao formato da disciplina e interpretações
-físicas devem ser revisadas pelo aluno. A redação não presume regras adicionais
-fornecidas pelo professor além da Seção 11.
+- Novo executor concluído; 25°, 30° e 35° geometricamente válidos nas duas malhas de avaliação.
+- Hashes do notebook novo, script e dados no manifesto; fontes anteriores preservadas.
+- PDF recompilado em duas passagens; citações e referências resolvidas.
+- Tabelas conferidas com os CSVs e figuras inspecionadas no PDF.
+
+O passo seguinte é conferir a interpretação mecânica do mapa e suas evidências
+de calibração, antes de transferir gestos para a EDO não linear. Para validação
+empírica, é necessário vídeo identificável sem cortes, escala temporal conhecida,
+calibração espacial e observações independentes do ajuste. Autoria, adequação
+acadêmica e interpretações físicas continuam sujeitas à revisão do aluno.
