@@ -1,0 +1,27 @@
+# Mural posts (by Saulo Bortolon, newest first)
+- 5 dez.: "Este é um notebook mais simplificado para gerar os saques... Vejam se vocẽs conseguem gerar saques interessantes..." Link https://drive.google.com/file/d/1O6UGNmfNV8HoWPD2vAn-RtP3a5EqYuis ; attachment saque_craig_interativo.ipynb
+- 3 dez.: "Este relatório em PDF resume a matemática... Não é trivial, não..." attachment relatorio-2.pdf
+- 3 dez. (edit.): "Pessoal, consegui gerar o notebook com as alterações necessárias para vocês poderem gerar os saques... Vejam em https://drive.google.com/file/d/17s8qJjF32agfVozyyeww88K0mLNp9Qlg  Copiem o notebook, alterem e depois mandem para mim no classroom quais os saques que vocẽs conseguiram replicar... Este é o último trabalho. Saulo" attachment saques_artisticos_matematica(1).ipynb  (NOT a Classroom assignment; send via classroom)
+- 1 dez.: No class today; coffee and cake at UFES for whoever wants.
+- 26 nov.: Set of notebooks condensing course content: folder https://drive.google.com/drive/folders/1dtp9t1VQoMD-0hpIQoRVyFf0MT8C0M0f ; repo https://github.com/saulobortolon/Quaternios-Kalman-CC . Comment by Saulo: "Me ajudem comentando o link inicial aqui https://drive.google.com/file/d/1nVug2OSEwDcG8IDdfvn26yOoQWtTKTBi" (kalman_guia_da_serie.ipynb)
+- 25 nov.: two videos (perfume idea): pepe_kalman_7_configuracoes.mp4, pepe_imm_configuracoes.mp4
+- 17 nov.: No class (new dataset, redoing analyses).
+- 3 nov. (edit.): No class. Notebook https://drive.google.com/file/d/1ROY9XYTxysr2tnABuHsppoIYJL-uKWU7 (inferencia_ecologica_entre_turnos.ipynb), slides https://docs.google.com/presentation/d/1MKfLhGwQjp0WOYo5hP8q5rKhWUQzwY4v ; attachments Computacao_Eleicoes_Espaco(1).pptx (x2 posts), inferencia_ecologica_entre_turnos.ipynb
+- 29 out.: Links to notebooks (monte_carlo_pi*.ipynb, MonteCarlo_ReducaoVariancia_ML.ipynb): 1DlhkmCZ..., 1LQjOBu1..., 1SoMipHU..., 1M5JBG8p..., 1UWph7lO...
+- 29 out.: stuck in traffic, sending notebook links.
+- 22 out.: No class; notebook on real-time derivatives; online 13-14h via Meet.
+- 15 out.: notebook https://drive.google.com/file/d/1bGCH6prau4MmCoJytUNQJSwUBEIRjd_a (00_introducao_estados_escondidos.ipynb)
+- 13 out.: improved notebook https://drive.google.com/file/d/17sKnBYeGwonH92KzCINFJAaV25yWJ4Px ; attachments: Modelos Ocultos de Markov.pdf, Journal of Animal Ecology 2014 Kerk (HSMM).pdf, s11831-020-09422-4.pdf
+- 8 out.: Colab https://colab.research.google.com/drive/1dupn0Fxja6Jr8O4FxgAxAdGAjD-Rbugx (HMM_Viterbi_BaumWelch_Gradiente.ipynb)
+- 6 out.: No class (CT de Portas Abertas).
+- 1 out.: updated "Decomposições como Otimização" notebook (SVD truncada): https://drive.google.com/file/d/1llxl4DeNLdbGqZdNXTeKjgQ34zraLrj0
+- 29 set.: notebooks folder https://drive.google.com/drive/folders/1I7_g_bECuAIhnXGX5Li9pic-ceiMNKAX
+- 14 set.: No Computação e Sociedade class 14-18 Sept; test/improve the ping-pong notebook.
+- 10 set.: "Notebooks da aula de hoje.... Ficou muito legal!!!" rbf_redes_guia_da_serie(2).ipynb
+- 3 set.: SVD for 10 Sept class: MML book sec 4.5, total least squares, youtu.be/vSczTbgc8Rc, arXiv 2201.00145
+- 3 set.: "Terceiro Notebook — Funil para descrever o trajeto..." quique_alvo_trajeto.ipynb
+- 1 set.: assignments 1 and 2 posted.
+- 27 ago.: late to class; github.com/google-deepmind/competitive_robot_table_tennis ; one student comment "Beleza professor!!"
+- 13 ago.: Derivadas_MML.ipynb Colab (Diferenciação Numérica)
+- 11 ago.: official syllabus PDF INF17412_...(Assinado).pdf
+- 11 ago.: Plano de Ensino notebook (Colab, Programa Matematica Computacao.ipynb)
