@@ -18,7 +18,7 @@ como se fossem resultados desse modelo de contato.
 | 1 — Precisão e esforço | [LaTeX](opcao_01_precisao_esforco/artigo.tex) · [PDF](opcao_01_precisao_esforco/artigo.pdf) | [Decisões e próximos passos](opcao_01_precisao_esforco/ESCOLHAS_E_CAMINHO.md) |
 | 2 — Métodos numéricos | [LaTeX](opcao_02_metodos_numericos/artigo.tex) · [PDF](opcao_02_metodos_numericos/artigo.pdf) | [Decisões e próximos passos](opcao_02_metodos_numericos/ESCOLHAS_E_CAMINHO.md) |
 | 3 — Verificação e consistência | [LaTeX](opcao_03_verificacao_consistencia/artigo.tex) · [PDF](opcao_03_verificacao_consistencia/artigo.pdf) | [Decisões e próximos passos](opcao_03_verificacao_consistencia/ESCOLHAS_E_CAMINHO.md) |
-| 4 — Saques artísticos | [LaTeX](opcao_04_saques_artisticos/artigo.tex) · [PDF](opcao_04_saques_artisticos/artigo.pdf) | [Escopo, evidências e reprodução](opcao_04_saques_artisticos/ESCOLHAS_E_CAMINHO.md) |
+| 4 — Saques artísticos | [LaTeX](opcao_04_saques_artisticos/artigo.tex) · [PDF](opcao_04_saques_artisticos/artigo.pdf) · [Notebook executado](opcao_04_saques_artisticos/artigo_04_saques_backspin.ipynb) | [Escopo, evidências e reprodução](opcao_04_saques_artisticos/ESCOLHAS_E_CAMINHO.md) |
 
 ## Como escolher
 
@@ -134,3 +134,19 @@ vídeo do novo notebook não foram executados nesta reprodução. As observaçõ
 manuais do vídeo, seu link e os limites de leitura estão nos arquivos
 `observacoes_video.csv` e `video_referencia.json`. O vídeo não foi incluído no
 repositório; os gráficos do artigo foram produzidos para este estudo.
+
+
+### Notebook complementar ao artigo 4
+
+Além do PDF, a entrega inclui o [notebook atualizado e executado](opcao_04_saques_artisticos/artigo_04_saques_backspin.ipynb),
+com a autoria de João Henrique, Pedro Henrique, Daniel, Gabriel e Theo (UFES).
+Ele reúne os dois estudos, equações, parâmetros editáveis, tabelas, gráficos,
+refinamentos e diagnósticos do artigo. O código numérico está incorporado:
+a execução padrão não depende dos notebooks originais, CSVs vizinhos ou rede.
+
+Abra o arquivo no ambiente Python de MCD e execute **Reiniciar kernel e executar
+todas as células**. As dependências padrão são NumPy, SciPy, Pandas e Matplotlib.
+A seção de interface e geração de vídeo do modelo Craig é opcional e começa
+com `ATIVAR_INTERFACE = False`; ela exige `ipywidgets` e, para MP4, FFmpeg.
+A execução numérica padrão é distinta do teste manual desses recursos opcionais.
+O registro de verificação está em `opcao_04_saques_artisticos/VALIDACAO_NOTEBOOK.json`.

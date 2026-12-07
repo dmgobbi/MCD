@@ -1,8 +1,8 @@
 # Artigo 4 — Reversão e ajuste do gesto da raquete
 
 Preparado em **03/12/2026** e revisado em **07/12/2026** com
-`saque_craig_interativo.ipynb`. Versão atual: [PDF, 9 páginas](artigo.pdf) e
-[LaTeX](artigo.tex). A versão de 7 páginas de 03/12 permanece no histórico Git,
+`saque_craig_interativo.ipynb`. Versão atual: [PDF, 9 páginas](artigo.pdf), [LaTeX](artigo.tex) e
+[notebook complementar executado](artigo_04_saques_backspin.ipynb). A versão de 7 páginas de 03/12 permanece no histórico Git,
 no commit `9394e6f`; o PDF atual incorpora o novo estudo.
 
 ## Pergunta e recorte atual
@@ -21,7 +21,10 @@ coordenadas, os estados e os objetivos. Sua identificação como “Craig Bryant
 vem do notebook, não de uma reconstrução medida de um saque desse jogador.
 
 O relatório `relatorio-2.pdf` é atribuído a Saulo Bortolon conforme sua capa.
-A nova redação não atribui ao aluno autoria do código dos materiais fornecidos.
+A autoria do artigo, informada pelo usuário, é **João Henrique, Pedro Henrique,
+Daniel, Gabriel e Theo**, todos da **Universidade Federal do Espírito Santo**.
+Essa identificação não altera a atribuição dos materiais de origem nem presume
+autoria do código fornecido.
 Nenhum dos notebooks de origem foi editado. Os artigos 1–3 foram preservados.
 
 ## Correspondência com a Seção 11 do notebook anterior
@@ -153,3 +156,30 @@ de calibração, antes de transferir gestos para a EDO não linear. Para valida�
 empírica, é necessário vídeo identificável sem cortes, escala temporal conhecida,
 calibração espacial e observações independentes do ajuste. Autoria, adequação
 acadêmica e interpretações físicas continuam sujeitas à revisão do aluno.
+
+
+## Notebook complementar atualizado
+
+Arquivo: [artigo_04_saques_backspin.ipynb](artigo_04_saques_backspin.ipynb).
+Reúne os dois núcleos numéricos, as observações de vídeo, equações, parâmetros
+editáveis e resultados. Os modelos são isolados em módulos Python em memória
+para impedir mistura dos coeficientes globais e das origens de coordenadas.
+Não são importados arquivos locais ou executores externos durante os cálculos;
+os hashes das fontes copiadas ficam nos metadados de proveniência.
+
+A autoria informada pelo usuário e a afiliação UFES aparecem na primeira célula.
+Os notebooks de origem foram preservados. A atribuição dos materiais fornecidos
+continua separada da autoria deste relatório.
+
+A execução padrão foi conferida em kernel limpo e diretório temporário vazio,
+com interface opcional desativada. O arquivo é entregue com tabelas e imagens
+salvas e sem depender do estado prévio do kernel. Consulte
+[VALIDACAO_NOTEBOOK.json](VALIDACAO_NOTEBOOK.json) para contagens e hash do
+notebook executado. Alterar os parâmetros ou executar novamente muda o arquivo
+e torna esse hash histórico.
+
+O notebook contém a interface e os geradores de vídeo derivados do Craig,
+ativados apenas por `ATIVAR_INTERFACE = True`. Essa opção requer dependências
+adicionais e pode escrever arquivos multimídia; não foi exercitada na verificação
+numérica padrão. As células de conferência final usam os cenários de referência
+do artigo: se explorar novos parâmetros, restaure o padrão antes desses checks.
