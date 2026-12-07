@@ -20,11 +20,12 @@ idêntica. Mudam o mapa de contato, os coeficientes aerodinâmicos, a origem de
 coordenadas, os estados e os objetivos. Sua identificação como “Craig Bryant”
 vem do notebook, não de uma reconstrução medida de um saque desse jogador.
 
-O relatório `relatorio-2.pdf` é atribuído a Saulo Bortolon conforme sua capa.
-A autoria do artigo, informada pelo usuário, é **João Henrique, Pedro Henrique,
-Daniel, Gabriel e Theo**, todos da **Universidade Federal do Espírito Santo**.
-Essa identificação não altera a atribuição dos materiais de origem nem presume
-autoria do código fornecido.
+Os notebooks `saques_artisticos_matematica(1).ipynb` e `saque_craig_interativo.ipynb`
+e o relatório `relatorio-2.pdf` são do prof. Saulo Bortolon, que os disponibilizou
+no Google Classroom da disciplina em dezembro de 2026 (posts de 03/12 e 05/12).
+O artigo é de **João Henrique, Pedro Henrique, Daniel, Gabriel e Theo**, da
+**Universidade Federal do Espírito Santo**; o código reutilizado dos notebooks
+continua atribuído ao professor.
 Nenhum dos notebooks de origem foi editado. Os artigos 1–3 foram preservados.
 
 ## Correspondência com a Seção 11 do notebook anterior
@@ -53,7 +54,7 @@ Consulta inicial em 03/12; novas evidências consultadas e reproduzidas em
 | E1 | Orientações e contato não linear | `verified` local | `../../saques_artisticos_matematica(1).ipynb`, 44 células; exercício na célula 43 |
 | E2 | Relatório da etapa anterior e atribuição | `source-claim` | `../../relatorio-2.pdf`, 7 páginas; capa identifica Saulo Bortolon |
 | E3 | Vídeo e coordenadas projetadas | `verified` no alcance visual | [Tutorial de Ma Lin](https://www.youtube.com/watch?v=J7gJwbsXEFM); inspeção em 03/12, sem calibração métrica |
-| E4 | Estudo do ghost serve em 2019 | `verified` quanto ao registro indexado | [Mohammed, Lakhan e Comissiong](https://www.iaeng.org/publication/WCE2019/WCE2019_pp36-41.pdf); título correto: **A Mathematical Model for the Table Tennis Ma Lin Ghost Serve**. Sem leitura integral nesta redação |
+| E4 | Estudo do ghost serve em 2019 | `verified` quanto ao registro indexado | [Mohammed, Lakhan e Comissiong](https://www.iaeng.org/publication/WCE2019/WCE2019_pp36-41.pdf); título correto: **A Mathematical Model for the Table Tennis Ma Lin Ghost Serve**. Sem leitura integral do texto completo |
 | E5 | Família de contato Hunt–Crossley | `verified` quanto ao registro/resumo | [Hunt e Crossley, 1975](https://doi.org/10.1115/1.3423596); não verifica todos os detalhes locais |
 | E6 | Referência RKMK | `source-claim` dos materiais | [Sveier et al., 2019](https://doi.org/10.2514/1.G004578); referência anterior, sem nova leitura integral |
 | E7 | Reversão, duração, refinamento não linear | `verified` computacionalmente em 03/12 | `resultados/*.csv`, `resumo.json` e `manifesto.json`; preservados nesta revisão |
@@ -154,8 +155,7 @@ transforma esses pixels em dados métricos de Craig.
 O passo seguinte é conferir a interpretação mecânica do mapa e suas evidências
 de calibração, antes de transferir gestos para a EDO não linear. Para validação
 empírica, é necessário vídeo identificável sem cortes, escala temporal conhecida,
-calibração espacial e observações independentes do ajuste. Autoria, adequação
-acadêmica e interpretações físicas continuam sujeitas à revisão do aluno.
+calibração espacial e observações independentes do ajuste.
 
 
 ## Notebook complementar atualizado
@@ -167,9 +167,8 @@ para impedir mistura dos coeficientes globais e das origens de coordenadas.
 Não são importados arquivos locais ou executores externos durante os cálculos;
 os hashes das fontes copiadas ficam nos metadados de proveniência.
 
-A autoria informada pelo usuário e a afiliação UFES aparecem na primeira célula.
-Os notebooks de origem foram preservados. A atribuição dos materiais fornecidos
-continua separada da autoria deste relatório.
+Autores e afiliação UFES aparecem na primeira célula. Os notebooks de origem,
+do prof. Saulo Bortolon, foram preservados sem alteração.
 
 A execução padrão foi conferida em kernel limpo e diretório temporário vazio,
 com interface opcional desativada. O arquivo é entregue com tabelas e imagens
