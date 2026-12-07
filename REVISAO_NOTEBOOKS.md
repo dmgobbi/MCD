@@ -1,5 +1,12 @@
 # Revisão dos notebooks de MCD
 
+> **Atualização (07/12/2026).** O exemplo externo `competitive_robot_table_tennis`
+> citado abaixo não faz parte deste repositório (a pasta está no `.gitignore`).
+> A integração com MuJoCo e os estados de bola da DeepMind foi feita em
+> `trab/ping-pong/05_topspin_corrigido_mujoco.ipynb`; a atividade 2 está em
+> `trab/ping-pong/04_quique_alvo_45graus.ipynb`. Ambos foram executados do início
+> ao fim com saídas gravadas. O restante deste relatório descreve a revisão de 13/10/2026.
+
 Data: 13/10/2026.
 
 Foram encontrados **16 notebooks**: 15 cópias locais de estudo/trabalho e
